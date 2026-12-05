@@ -96,16 +96,16 @@ export const Header = () => {
       <div className="relative w-full max-w-[1400px] px-6 py-4 md:px-12 md:py-6 flex justify-between items-center mx-auto">
         {/* Left side: mol log and periphery is clickable */}
         <Link to="/" className="relative flex flex-col gap-1 pointer-events-auto transition-opacity duration-300 hover:opacity-100 opacity-80 before:absolute before:-inset-4 before:content-['']">
-          <h2 className="font-['Inter',_sans-serif] text-sm md:text-base font-medium tracking-widest">
+          <h2 className="font-['Inter',_sans-serif] text-sm md:text-base font-medium">
             mol
           </h2>
-          <p className="font-['Inter',_sans-serif] text-[9px] md:text-[10px] tracking-[0.2em] uppercase mt-1 opacity-75">
-            作品集
+          <p className="font-['Inter',_sans-serif] text-[9px] md:text-[10px] mt-1 opacity-75 whitespace-nowrap">
+            LEGO<sup>&reg;</sup>作品集
           </p>
         </Link>
         
         {/* Navigation（モバイルでは帯の上下の余白の内側いっぱいに伸ばし、一覧の位置の基準にする） */}
-        <nav className="pointer-events-auto flex items-center gap-6 self-stretch md:self-auto">
+        <nav className="pointer-events-auto flex items-center gap-4 md:gap-6 self-stretch md:self-auto">
           <div 
             ref={worksRef}
             className="relative flex items-center self-stretch md:self-auto"
@@ -121,9 +121,9 @@ export const Header = () => {
               aria-controls={menuId}
               // マウスを載せて開いているときの1回目のクリックは、閉じずに開いたままにする
               onClick={() => (isWorksOpen ? closeWorks() : setIsWorksOpen(true))}
-              className="font-['Inter',_sans-serif] text-[10px] md:text-xs font-medium tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity py-4 block cursor-pointer"
+              className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm opacity-70 hover:opacity-100 transition-opacity py-4 block whitespace-nowrap cursor-pointer"
             >
-              Works
+              作品
             </button>
             
             {/* Works Dropdown */}
@@ -137,8 +137,8 @@ export const Header = () => {
                   : { opacity: 0, y: 5, pointerEvents: "none", transitionEnd: { visibility: "hidden" } }
               }
               transition={{ duration: 0.2 }}
-              // モバイルは帯の下端（帯の下の余白 1rem の分だけ下）から、デスクトップは WORKS の真下から出す
-              className="absolute top-[calc(100%+1rem)] md:top-full right-0 md:left-1/2 md:-translate-x-1/2 w-[200px] md:w-[240px] shadow-sm border border-gray-100 rounded-sm overflow-hidden z-50 md:-mt-2"
+              // モバイルは帯の下端（帯の下の余白 1rem の分だけ下）に「作品」の左端から、デスクトップは「作品」の真下から出す
+              className="absolute top-[calc(100%+1rem)] md:top-full left-0 md:left-1/2 md:-translate-x-1/2 w-[200px] md:w-[240px] shadow-sm border border-gray-100 rounded-sm overflow-hidden z-50 md:-mt-2"
             >
               <div className="absolute inset-0 bg-white/80 backdrop-blur-lg" />
               <ul className="relative flex flex-col py-2">
@@ -149,7 +149,7 @@ export const Header = () => {
                       onClick={closeWorks}
                       className="block px-4 py-2.5 text-[10px] md:text-xs font-['Noto_Serif_JP',_serif] text-gray-900 opacity-70 hover:opacity-100 transition-opacity whitespace-nowrap"
                     >
-                      <span className="font-['Inter',_sans-serif] text-[9px] md:text-[10px] text-gray-800 mr-2 tracking-widest">{work.id}</span>
+                      <span className="font-['Inter',_sans-serif] text-[9px] md:text-[10px] text-gray-800 mr-2">{work.id}</span>
                       {work.title}
                     </Link>
                   </li>
@@ -158,13 +158,21 @@ export const Header = () => {
             </motion.div>
           </div>
           
-          <Link to="/process" className="font-['Inter',_sans-serif] text-[10px] md:text-xs font-medium tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity py-4 block">
-            Process
+          {/* スマホでは幅が足りないので外す（フッターから行ける） */}
+          <Link to="/process" className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm opacity-70 hover:opacity-100 transition-opacity py-4 hidden md:block whitespace-nowrap">
+            制作プロセス
           </Link>
 
-          <Link to="/about" className="font-['Inter',_sans-serif] text-[10px] md:text-xs font-medium tracking-widest uppercase opacity-70 hover:opacity-100 transition-opacity py-4 block">
-            About
+          <Link to="/about" className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm opacity-70 hover:opacity-100 transition-opacity py-4 block whitespace-nowrap">
+            プロフィール
           </Link>
+
+
+          <a href="https://www.instagram.com/mol_lego" target="_blank" rel="noopener noreferrer" className="font-['Inter',_sans-serif] text-xs md:text-sm opacity-70 hover:opacity-100 transition-opacity py-4 block whitespace-nowrap">
+
+            Instagram
+
+          </a>
         </nav>
       </div>
     </motion.header>

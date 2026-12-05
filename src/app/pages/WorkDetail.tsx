@@ -574,8 +574,8 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
       { label: "所要時間", value: "140時間" },
     ],
     overview: [
-      "世界遺産・ハワイ火山国立公園をブロックで再現しました。ハワイは太平洋プレート上のホットスポットによって形成された火山諸島であり、なだらかに広がる雄大な地形と、絶えず新しい大地を生み出す火山活動の力強さを体感できる場所です。",
-      "ブロックとプレートを積層したシンプルな組み立てで、ブロックらしさを残しつつ火山地形の自然な起伏と噴火の迫力を引き出すようデザインしています。内部にはLEDライトを組み込み、ゆるやかに明滅する演出を加えています。",
+      "世界遺産・ハワイ火山国立公園をレゴブロックで再現しました。ハワイは太平洋プレート上のホットスポットによって形成された火山諸島であり、なだらかに広がる雄大な地形と、絶えず新しい大地を生み出す火山活動の力強さを体感できる場所です。",
+      "ブロックとプレートを積層したシンプルな組み立てで、レゴらしさを残しつつ火山地形の自然な起伏と噴火の迫力を引き出すようデザインしています。内部にはLEDライトを組み込み、ゆるやかに明滅する演出を加えています。",
     ],
     gallery: [
       {
@@ -753,14 +753,14 @@ export const WorkDetail = () => {
   if (!work) {
     return (
       <div className="flex flex-col items-center justify-center min-h-screen px-6">
-        <p className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-widest">
+        <p className="font-['Noto_Serif_JP',_serif] text-stone-500">
           作品が見つかりません
         </p>
         <Link
           to="/"
-          className="mt-8 text-xs font-['Inter',_sans-serif] text-stone-500 hover:text-stone-900 transition-colors uppercase tracking-widest"
+          className="mt-8 text-xs font-['Noto_Serif_JP',_serif] text-stone-500 hover:text-stone-900 transition-colors"
         >
-          ← Back to Home
+          ← トップへ
         </Link>
       </div>
     );
@@ -816,8 +816,8 @@ export const WorkDetail = () => {
           to="/"
           className="inline-flex items-center gap-2 group"
         >
-          <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 group-hover:text-stone-900 tracking-widest uppercase transition-colors">
-            ← Back to Home
+          <span className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 group-hover:text-stone-900 transition-colors">
+            ← トップへ
           </span>
         </Link>
       </div>
@@ -833,15 +833,12 @@ export const WorkDetail = () => {
           >
             {/* 2 & 3. 作品番号・カテゴリ */}
             <div className="flex flex-wrap items-baseline gap-4 mb-6 md:mb-8">
-              <span className="font-['Inter',_sans-serif] text-xs md:text-sm text-stone-500 tracking-[0.2em] whitespace-nowrap">
+              <span className="font-['Inter',_sans-serif] text-xs md:text-sm text-stone-500 whitespace-nowrap">
                 No. {work.id}
               </span>
               <span className="w-8 h-[1px] bg-stone-300" />
-              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-500 tracking-widest">
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-500">
                 {work.category}
-                <span className="ml-3 font-['Inter',_sans-serif] text-[10px] md:text-xs tracking-[0.2em]">
-                  {work.categoryEn}
-                </span>
               </span>
             </div>
 
@@ -849,18 +846,18 @@ export const WorkDetail = () => {
             <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 w-full">
               <div className="flex-1 w-full">
                 {work.prefix && (
-                  <span className="font-['Noto_Serif_JP',_serif] text-base md:text-lg text-stone-700 tracking-widest block mb-1">
+                  <span className="font-['Noto_Serif_JP',_serif] text-base md:text-lg text-stone-700 block mb-1">
                     {work.prefix}
                   </span>
                 )}
-                <h1 className="font-['Noto_Serif_JP',_serif] text-3xl md:text-5xl lg:text-6xl text-stone-900 tracking-[0.05em] leading-tight mb-2 md:mb-4 break-words hyphens-auto w-full">
+                <h1 className="font-['Noto_Serif_JP',_serif] text-3xl md:text-5xl lg:text-6xl text-stone-900 leading-tight mb-2 md:mb-4 break-words hyphens-auto w-full">
                   {work.title}
                 </h1>
-                <p className="font-['Inter',_sans-serif] text-sm md:text-base text-stone-500 tracking-[0.2em] font-light w-full break-words">
+                <p className="font-['Inter',_sans-serif] text-sm md:text-base text-stone-500 font-light w-full break-words">
                   {work.titleEn}
                 </p>
               </div>
-              <div className="font-['Inter',_sans-serif] text-2xl md:text-4xl text-stone-500 tracking-wider font-light md:pb-2 shrink-0">
+              <div className="font-['Inter',_sans-serif] text-2xl md:text-4xl text-stone-500 font-light md:pb-2 shrink-0">
                 {work.year}
               </div>
             </div>
@@ -893,8 +890,8 @@ export const WorkDetail = () => {
   <div className="w-full lg:w-1/3 flex flex-col gap-12 shrink-0">
     <FadeIn>
       <div className="flex flex-col w-full">
-        <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-6 md:mb-8 border-b border-stone-200 pb-4">
-          Data
+        <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-6 md:mb-8 border-b border-stone-200 pb-4">
+          作品データ
         </h2>
 
         <dl className="w-full">
@@ -903,10 +900,10 @@ export const WorkDetail = () => {
               key={i}
               className="flex items-start gap-4 md:gap-6 py-4 border-b border-stone-100 w-full"
             >
-              <dt className="shrink-0 w-20 md:w-24 font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-500 tracking-wider">
+              <dt className="shrink-0 w-20 md:w-24 font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-500">
                 {stat.label}
               </dt>
-              <dd className="min-w-0 flex-1 font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-900 tracking-wider text-right break-words">
+              <dd className="min-w-0 flex-1 font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-900 text-right break-words">
                 {stat.value}
               </dd>
             </div>
@@ -919,8 +916,8 @@ export const WorkDetail = () => {
       {work.hasAR && (
         <div className="hidden lg:block w-full">
           <FadeIn delay={0.2}>
-            <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-6 md:mb-8 border-b border-stone-200 pb-4">
-              Experience
+            <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-6 md:mb-8 border-b border-stone-200 pb-4">
+              AR で見る
             </h2>
             <a
               href={arExperiencePath}
@@ -935,7 +932,7 @@ export const WorkDetail = () => {
                     className="block w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                     loading="lazy"
                   />
-                  <div className="absolute left-4 top-4 inline-flex items-center gap-2 border border-white/85 bg-white/92 px-3 py-1.5 font-['Inter',_sans-serif] text-[10px] tracking-[0.22em] text-stone-700 shadow-sm backdrop-blur-sm">
+                  <div className="absolute left-4 top-4 inline-flex items-center gap-2 border border-white/85 bg-white/92 px-3 py-1.5 font-['Inter',_sans-serif] text-[10px] text-stone-700 shadow-sm backdrop-blur-sm">
                     <span className="inline-block h-2 w-2 rounded-full bg-stone-700" />
                     AR - 拡張現実
                   </div>
@@ -946,16 +943,16 @@ export const WorkDetail = () => {
                           <ARIcon />
                         </div>
                         <div className="min-w-0">
-                          <span className="block font-['Inter',_sans-serif] text-[10px] tracking-[0.24em] text-stone-600">
-                            AR / 3D VIEWER
+                          <span className="block font-['Noto_Serif_JP',_serif] text-[10px] text-stone-600">
+                            AR ビューア
                           </span>
-                          <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 tracking-[0.12em] transition-colors group-hover:text-stone-700 break-words">
+                          <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 transition-colors group-hover:text-stone-700 break-words">
                             実物大で作品を見る
                           </span>
                         </div>
                       </div>
-                      <span className="inline-flex shrink-0 items-center gap-2 border-b border-stone-400 pb-1 font-['Inter',_sans-serif] text-[10px] tracking-[0.22em] text-stone-700 transition-colors group-hover:border-stone-700 group-hover:text-stone-950">
-                        OPEN
+                      <span className="inline-flex shrink-0 items-center gap-2 border-b border-stone-400 pb-1 font-['Noto_Serif_JP',_serif] text-[10px] text-stone-700 transition-colors group-hover:border-stone-700 group-hover:text-stone-950">
+                        開く
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
                       </span>
                     </div>
@@ -971,10 +968,10 @@ export const WorkDetail = () => {
                   <div className="w-12 h-12 mx-auto mb-4 border border-stone-300 rounded-full flex items-center justify-center text-stone-500 group-hover:text-stone-800 group-hover:border-stone-500 transition-colors">
                     <ARIcon />
                   </div>
-                  <span className="block font-['Inter',_sans-serif] text-xs tracking-[0.2em] text-stone-500 mb-2">
-                    AR / 3D VIEWER
+                  <span className="block font-['Noto_Serif_JP',_serif] text-xs text-stone-500 mb-2">
+                    AR ビューア
                   </span>
-                  <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 tracking-widest group-hover:text-stone-600 transition-colors break-words">
+                  <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 group-hover:text-stone-600 transition-colors break-words">
                     3Dモデルを空間に配置する
                   </span>
                 </div>
@@ -996,7 +993,7 @@ export const WorkDetail = () => {
                 {work.overview?.map((text, i) => (
                   <p
                     key={i}
-                    className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-700 leading-loose tracking-[0.08em] text-justify break-words hyphens-auto w-full"
+                    className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-700 leading-loose text-justify break-words hyphens-auto w-full"
                   >
                     {text}
                   </p>
@@ -1021,7 +1018,7 @@ export const WorkDetail = () => {
                           className="block w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                           loading="lazy"
                         />
-                        <div className="absolute left-3 top-3 inline-flex items-center gap-2 border border-white/85 bg-white/92 px-2.5 py-1 font-['Inter',_sans-serif] text-[10px] tracking-[0.18em] text-stone-700 shadow-sm backdrop-blur-sm">
+                        <div className="absolute left-3 top-3 inline-flex items-center gap-2 border border-white/85 bg-white/92 px-2.5 py-1 font-['Inter',_sans-serif] text-[10px] text-stone-700 shadow-sm backdrop-blur-sm">
                           <span className="inline-block h-2 w-2 rounded-full bg-stone-700" />
                           AR - 拡張現実
                         </div>
@@ -1032,10 +1029,10 @@ export const WorkDetail = () => {
                                 <ARIcon />
                               </div>
                               <div className="min-w-0">
-                                <span className="block font-['Inter',_sans-serif] text-[10px] tracking-[0.2em] text-stone-600">
-                                  AR / 3D VIEWER
+                                <span className="block font-['Noto_Serif_JP',_serif] text-[10px] text-stone-600">
+                                  AR ビューア
                                 </span>
-                                <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 tracking-[0.1em] break-words">
+                                <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 break-words">
                                   実物大で作品を見る
                                 </span>
                               </div>
@@ -1054,10 +1051,10 @@ export const WorkDetail = () => {
                         <div className="w-12 h-12 mx-auto mb-4 border border-stone-300 rounded-full flex items-center justify-center text-stone-500 group-hover:text-stone-800 group-hover:border-stone-500 transition-colors">
                           <ARIcon />
                         </div>
-                        <span className="block font-['Inter',_sans-serif] text-xs tracking-[0.2em] text-stone-500 mb-2">
-                          AR / 3D VIEWER
+                        <span className="block font-['Noto_Serif_JP',_serif] text-xs text-stone-500 mb-2">
+                          AR ビューア
                         </span>
-                        <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 tracking-widest break-words">
+                        <span className="block font-['Noto_Serif_JP',_serif] text-sm text-stone-900 break-words">
                           3Dモデルを空間に配置する
                         </span>
                       </div>
@@ -1071,8 +1068,8 @@ export const WorkDetail = () => {
             {work.gallery && work.gallery.length > 0 && (
               <section className="w-full">
                 <FadeIn>
-                  <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-6 md:mb-6 border-b border-stone-200 pb-4">
-                    Gallery
+                  <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-6 md:mb-6 border-b border-stone-200 pb-4">
+                    写真
                   </h2>
                 </FadeIn>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-8 mb-4 md:mb-8 w-full">
@@ -1095,7 +1092,7 @@ export const WorkDetail = () => {
                           />
                         </button>
                         {img.caption && (
-                          <figcaption className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-wider px-1">
+                          <figcaption className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 px-1">
                             {img.caption}
                           </figcaption>
                         )}
@@ -1152,7 +1149,7 @@ export const WorkDetail = () => {
                                   />
                                 </button>
                                 {img.caption && (
-                                  <figcaption className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-wider px-1">
+                                  <figcaption className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 px-1">
                                     {img.caption}
                                   </figcaption>
                                 )}
@@ -1171,18 +1168,18 @@ export const WorkDetail = () => {
               work.behindTheScenes.length > 0 && (
                 <section className="w-full">
                   <FadeIn>
-                    <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-6 md:mb-8 border-b border-stone-200 pb-4">
-                      Behind the Scenes
+                    <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-6 md:mb-8 border-b border-stone-200 pb-4">
+                      制作の裏側
                     </h2>
                   </FadeIn>
                   <div className="flex flex-col gap-12 md:gap-16 w-full">
                     {work.behindTheScenes.map((item, i) => (
                       <FadeIn key={i} delay={0.1}>
                         <div className="flex flex-col w-full">
-                          <h3 className="font-['Noto_Serif_JP',_serif] text-base md:text-lg text-stone-900 tracking-widest mb-4 break-words hyphens-auto w-full">
+                          <h3 className="font-['Noto_Serif_JP',_serif] text-base md:text-lg text-stone-900 mb-4 break-words hyphens-auto w-full">
                             {item.title}
                           </h3>
-                          <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-loose tracking-[0.08em] text-justify break-words hyphens-auto w-full">
+                          <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-loose text-justify break-words hyphens-auto w-full">
                             {item.content}
                           </p>
                         </div>
@@ -1214,7 +1211,7 @@ export const WorkDetail = () => {
                                   />
                                 </button>
                                 {img.caption && (
-                                  <figcaption className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-wider px-1">
+                                  <figcaption className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 px-1">
                                     {img.caption}
                                   </figcaption>
                                 )}
@@ -1231,8 +1228,8 @@ export const WorkDetail = () => {
             {work.media && (
               <section className="w-full min-w-0 max-w-full overflow-hidden block">
                 <FadeIn>
-                  <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-6 md:mb-8 border-b border-stone-200 pb-4">
-                    Process & Records
+                  <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-6 md:mb-8 border-b border-stone-200 pb-4">
+                    映像と制作記
                   </h2>
                 </FadeIn>
                 <div className="flex flex-col gap-8 w-full min-w-0 max-w-full overflow-hidden">
@@ -1252,7 +1249,7 @@ export const WorkDetail = () => {
                           className="absolute inset-0 w-full h-full"
                         ></iframe>
                       </div>
-                      <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-wider mt-3 px-1">
+                      <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mt-3 px-1">
                         制作過程の記録映像
                       </p>
                     </FadeIn>
@@ -1276,22 +1273,19 @@ export const WorkDetail = () => {
                               aria-hidden="true"
                             />
                             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,25,23,0.08),rgba(28,25,23,0.02)_38%,rgba(250,250,249,0.14))]" />
-                            <div className="absolute left-4 top-4 inline-flex items-center border border-white/70 bg-white/88 px-3 py-1 font-['Inter',_sans-serif] text-[10px] md:text-xs tracking-[0.2em] text-stone-600 shadow-sm backdrop-blur-sm">
-                              note article
+                            <div className="absolute left-4 top-4 inline-flex items-center border border-white/70 bg-white/88 px-3 py-1 font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-600 shadow-sm backdrop-blur-sm">
+                              note の記事
                             </div>
                           </div>
 
                           <div className="flex flex-col gap-6 p-6 md:order-1 md:justify-between md:p-9">
                             <div className="flex items-start justify-between gap-6">
                               <div className="flex min-w-0 flex-col gap-3">
-                                <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs uppercase tracking-[0.2em] text-stone-500">
-                                  Read the Story
-                                </span>
                                 <div className="flex flex-col gap-3">
-                                  <span className="font-['Noto_Serif_JP',_serif] text-lg md:text-[1.45rem] text-stone-900 tracking-[0.08em] break-words leading-snug">
+                                  <span className="font-['Noto_Serif_JP',_serif] text-lg md:text-[1.45rem] text-stone-900 break-words leading-snug">
                                     この作品の制作記
                                   </span>
-                                  <p className="max-w-[38rem] font-['Noto_Serif_JP',_serif] text-sm text-stone-700 leading-loose tracking-[0.08em] break-words">
+                                  <p className="max-w-[38rem] font-['Noto_Serif_JP',_serif] text-sm text-stone-700 leading-loose break-words">
                                     {noteDescription}
                                   </p>
                                 </div>
@@ -1305,12 +1299,12 @@ export const WorkDetail = () => {
                             </div>
 
                             <div className="flex items-center justify-between gap-4 border-t border-stone-300/80 pt-4">
-                              <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs tracking-[0.2em] text-stone-500">
-                                Open in note
+                              <span className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500">
+                                note で公開中
                               </span>
                               <div className="flex items-center gap-2 text-stone-700 group-hover:text-stone-950 transition-colors">
-                                <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs uppercase tracking-[0.22em]">
-                                  View Article
+                                <span className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs">
+                                  記事を読む
                                 </span>
                                 <ExternalLink
                                   className="w-3.5 h-3.5 md:hidden"
@@ -1336,8 +1330,8 @@ export const WorkDetail = () => {
               work.exhibitions.length > 0 && (
                 <section className="w-full max-w-full overflow-hidden block">
                   <FadeIn>
-                    <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-6 md:mb-8 border-b border-stone-200 pb-4">
-                      Exhibitions & Media
+                    <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-6 md:mb-8 border-b border-stone-200 pb-4">
+                      展示と掲載
                     </h2>
                   </FadeIn>
                   <div className="flex flex-col w-full max-w-full overflow-hidden">
@@ -1349,14 +1343,14 @@ export const WorkDetail = () => {
                         viewportMargin="0px 0px 15% 0px"
                       >
                         <div className="flex flex-col md:flex-row py-4 md:py-6 border-b border-stone-100 gap-2 md:gap-8 w-full overflow-hidden">
-                          <span className="font-['Inter',_sans-serif] text-xs text-stone-500 tracking-widest w-32 shrink-0">
+                          <span className="font-['Inter',_sans-serif] text-xs text-stone-500 w-32 shrink-0">
                             {ex.date}
                           </span>
                           <div className="flex flex-col gap-1 w-full overflow-hidden">
-                            <span className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-800 tracking-wider break-words hyphens-auto w-full">
+                            <span className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-800 break-words hyphens-auto w-full">
                               {ex.name}
                             </span>
-                            <span className="font-['Noto_Serif_JP',_serif] text-xs text-stone-500 tracking-wider break-words hyphens-auto w-full">
+                            <span className="font-['Noto_Serif_JP',_serif] text-xs text-stone-500 break-words hyphens-auto w-full">
                               {ex.venue}
                               {ex.remarks && (
                                 <span className="ml-2 before:content-['|'] before:mr-2 before:text-stone-300">
@@ -1390,11 +1384,11 @@ export const WorkDetail = () => {
                   className="w-3 h-3 text-stone-400 group-hover:text-stone-800 transition-colors"
                   strokeWidth={1.5}
                 />
-                <span className="font-['Inter',_sans-serif] text-[10px] text-stone-500 uppercase tracking-widest group-hover:text-stone-800 transition-colors">
-                  Prev
+                <span className="font-['Noto_Serif_JP',_serif] text-[10px] text-stone-500 group-hover:text-stone-800 transition-colors">
+                  前の作品
                 </span>
               </div>
-              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 tracking-widest break-words line-clamp-2">
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 break-words line-clamp-2">
                 {prevWork.title}
               </span>
             </Link>
@@ -1413,8 +1407,8 @@ export const WorkDetail = () => {
               className="w-4 h-4 text-stone-400 group-hover:-translate-y-1 group-hover:text-stone-800 transition-all duration-300 mb-3"
               strokeWidth={1.5}
             />
-            <span className="font-['Inter',_sans-serif] text-[10px] text-stone-500 uppercase tracking-widest group-hover:text-stone-800 transition-colors">
-              Back to Top
+            <span className="font-['Noto_Serif_JP',_serif] text-[10px] text-stone-500 group-hover:text-stone-800 transition-colors">
+              ページの先頭へ
             </span>
           </button>
 
@@ -1425,15 +1419,15 @@ export const WorkDetail = () => {
               className="col-span-1 p-6 md:p-12 hover:bg-stone-50 transition-colors group flex flex-col items-end justify-center text-right"
             >
               <div className="flex items-center gap-2 mb-4">
-                <span className="font-['Inter',_sans-serif] text-[10px] text-stone-500 uppercase tracking-widest group-hover:text-stone-800 transition-colors">
-                  Next
+                <span className="font-['Noto_Serif_JP',_serif] text-[10px] text-stone-500 group-hover:text-stone-800 transition-colors">
+                  次の作品
                 </span>
                 <ArrowRight
                   className="w-3 h-3 text-stone-400 group-hover:text-stone-800 transition-colors"
                   strokeWidth={1.5}
                 />
               </div>
-              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 tracking-widest break-words line-clamp-2">
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 break-words line-clamp-2">
                 {nextWork.title}
               </span>
             </Link>
@@ -1453,8 +1447,8 @@ export const WorkDetail = () => {
             className="w-3 h-3 text-stone-400"
             strokeWidth={1.5}
           />
-          <span className="font-['Inter',_sans-serif] text-[10px] text-stone-500 uppercase tracking-widest">
-            Back to Top
+          <span className="font-['Noto_Serif_JP',_serif] text-[10px] text-stone-500">
+            ページの先頭へ
           </span>
         </button>
       </nav>
@@ -1474,10 +1468,10 @@ export const WorkDetail = () => {
           <button
             type="button"
             onClick={() => setExpandedImage(null)}
-            className="absolute right-6 top-6 font-['Inter',_sans-serif] text-[10px] tracking-[0.2em] uppercase text-white/70 hover:text-white transition-colors"
+            className="absolute right-6 top-6 font-['Noto_Serif_JP',_serif] text-[10px] text-white/70 hover:text-white transition-colors"
             aria-label="拡大表示を閉じる"
           >
-            Close
+            閉じる
           </button>
           <motion.div
             className="flex max-h-full max-w-[min(92vw,1400px)] flex-col gap-4"
@@ -1500,7 +1494,7 @@ export const WorkDetail = () => {
               />
             </button>
             {expandedImage.caption && (
-              <p className="font-['Noto_Serif_JP',_serif] text-xs tracking-wider text-white/75">
+              <p className="font-['Noto_Serif_JP',_serif] text-xs text-white/75">
                 {expandedImage.caption}
               </p>
             )}

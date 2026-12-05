@@ -50,7 +50,7 @@ export const Process = () => {
       id: "03",
       enTitle: "Purchase",
       jpTitle: "パーツ購入",
-      desc: "出力したパーツリストをBricklinkという民間の部品流通サイトに読み込ませ、必要なパーツの購入を手配します。サイトに登録している数あるセラーから、在庫や価格を考慮しながら最適な組み合わせを提案してくれます。",
+      desc: "出力したパーツリストをBricklinkという民間のレゴ流通サイトに読み込ませ、必要なパーツの購入を手配します。サイトに登録している数あるセラーから、在庫や価格を考慮しながら最適な組み合わせを提案してくれます。",
       images: [imgProcess4],
     },
     {
@@ -85,7 +85,7 @@ export const Process = () => {
       id: "08",
       enTitle: "Exhibition",
       jpTitle: "展示",
-      desc: "大学の学祭やブロックのイベント、オフ会などに持っていって展示します。実物を見ていただけるのはとても貴重な機会なので、できるだけたくさんの展示会に持っていきます。見せ方、説明、展示会場までの運搬など、こちらもたくさんの工夫の余地があって楽しいポイントです。",
+      desc: "大学の学祭やレゴのイベント、オフ会などに持っていって展示します。実物を見ていただけるのはとても貴重な機会なので、できるだけたくさんの展示会に持っていきます。見せ方、説明、展示会場までの運搬など、こちらもたくさんの工夫の余地があって楽しいポイントです。",
       images: [imgQE4],
     }
   ];
@@ -97,8 +97,8 @@ export const Process = () => {
           to="/"
           className="inline-flex items-center gap-2 group"
         >
-          <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 group-hover:text-stone-900 tracking-widest uppercase transition-colors">
-            ← Back to Home
+          <span className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 group-hover:text-stone-900 transition-colors">
+            ← トップへ
           </span>
         </Link>
       </div>
@@ -106,10 +106,10 @@ export const Process = () => {
       <article className="w-full max-w-[1200px] mx-auto px-6 md:px-12">
         <FadeIn>
           <div className="flex flex-col gap-6 mb-24 md:mb-32 max-w-[800px]">
-            <h1 className="font-['Inter',_sans-serif] text-3xl md:text-4xl font-light text-stone-900 tracking-wider uppercase">
-              Creation Process
+            <h1 className="font-['Noto_Serif_JP',_serif] text-3xl md:text-4xl font-light text-stone-900">
+              制作プロセス
             </h1>
-            <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 tracking-[0.08em] leading-relaxed">
+            <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-relaxed">
               展示会でよくご質問をいただく「どのようにして作品を作っているのか」という手順について解説します。<br className="hidden md:block"/>
               パソコンでの設計から、世界中からパーツを集めて組み立てるまでの過程をご覧ください。
             </p>
@@ -127,17 +127,14 @@ export const Process = () => {
                       <span className="font-['Inter',_sans-serif] text-4xl md:text-5xl font-light text-stone-500">
                         {step.id}
                       </span>
-                      <span className="font-['Inter',_sans-serif] text-xs md:text-sm text-stone-500 tracking-[0.2em] uppercase">
-                        {step.enTitle}
-                      </span>
                     </div>
-                    <h2 className="font-['Noto_Serif_JP',_serif] text-xl md:text-2xl text-stone-900 tracking-wider mt-4">
+                    <h2 className="font-['Noto_Serif_JP',_serif] text-xl md:text-2xl text-stone-900 mt-4">
                       {step.jpTitle}
                     </h2>
                   </div>
                 </FadeIn>
                 <FadeIn delay={0.2}>
-                  <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-loose tracking-[0.08em] text-justify">
+                  <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-loose text-justify">
                     {step.desc}
                   </p>
                 </FadeIn>

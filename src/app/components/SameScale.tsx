@@ -22,11 +22,11 @@ export const ScaleCaption = ({
   meta?: string;
 }) => (
   <>
-    <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 tracking-[0.08em]">
+    <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800">
       {title}
     </span>
     {meta && (
-      <span className="ml-3 font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em]">
+      <span className="ml-3 font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500">
         {meta}
       </span>
     )}
@@ -264,7 +264,7 @@ export const SameScale = () => {
     <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto py-24 md:py-40 border-t border-stone-200">
       <SectionHeading>同じ縮尺で</SectionHeading>
 
-      <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 leading-relaxed tracking-[0.08em] font-light">
+      <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 leading-relaxed font-light">
         大型作品4点と、各段の左端の 2×4 ブロックを同じ縮尺で描いています。
       </p>
 

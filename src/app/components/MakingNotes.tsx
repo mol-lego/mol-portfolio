@@ -39,7 +39,7 @@ export const MakingNotes = () => {
           <h2 className={`${sectionHeadingText} mb-8`}>
             制作の記録
           </h2>
-          <p className="font-['Noto_Serif_JP',_serif] text-sm text-stone-600 leading-loose tracking-wide font-light max-w-sm">
+          <p className="font-['Noto_Serif_JP',_serif] text-sm text-stone-600 leading-loose font-light max-w-sm">
             組み立ての過程、設計の様子や題材の選定、チームでの制作風景などについて映像や文章で記録しています。
           </p>
         </div>
@@ -64,14 +64,14 @@ export const MakingNotes = () => {
                   ) : (
                     <ExternalLink className="w-3.5 h-3.5 md:w-4 md:h-4 text-stone-400" />
                   )}
-                  <span className="font-['Inter',_sans-serif] text-[9px] md:text-[10px] text-stone-500 tracking-wide">
+                  <span className="font-['Inter',_sans-serif] text-[9px] md:text-[10px] text-stone-500">
                     {SOURCE_NAMES[note.type]} / {note.date}
                   </span>
                 </div>
-                <h3 className="font-['Noto_Serif_JP',_serif] text-sm md:text-lg font-light text-stone-900 tracking-wide md:mb-2 group-hover:text-stone-600 transition-colors">
+                <h3 className="font-['Noto_Serif_JP',_serif] text-sm md:text-lg font-light text-stone-900 md:mb-2 group-hover:text-stone-600 transition-colors">
                   {note.title}
                 </h3>
-                <p className="font-['Noto_Serif_JP',_serif] text-xs text-stone-500 leading-relaxed tracking-wider hidden md:block">
+                <p className="font-['Noto_Serif_JP',_serif] text-xs text-stone-500 leading-relaxed hidden md:block">
                   {note.desc}
                 </p>
               </div>

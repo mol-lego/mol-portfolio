@@ -2,7 +2,7 @@ import React from 'react';
 
 /** 節の見出しの文字。罫線を引かない節（記録）でも同じ文字にする */
 export const sectionHeadingText =
-  "font-['Noto_Serif_JP',_serif] text-base md:text-xl font-medium tracking-[0.1em] text-stone-900";
+  "font-['Noto_Serif_JP',_serif] text-base md:text-xl font-medium text-stone-900";
 
 type SectionHeadingProps = {
   /** 節の中の小見出しは h3 */
@@ -18,7 +18,7 @@ export const SectionHeading = ({ as: Tag = 'h2', note, children }: SectionHeadin
     <div className="flex items-baseline gap-3 md:gap-4">
       <Tag className={sectionHeadingText}>{children}</Tag>
       {note && (
-        <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-widest">
+        <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500">
           {note}
         </p>
       )}

@@ -49,8 +49,8 @@ export const About = () => {
           to="/"
           className="inline-flex items-center gap-2 group"
         >
-          <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 group-hover:text-stone-900 tracking-widest uppercase transition-colors">
-            ← Back to Home
+          <span className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 group-hover:text-stone-900 transition-colors">
+            ← トップへ
           </span>
         </Link>
       </div>
@@ -81,10 +81,10 @@ export const About = () => {
 
               <FadeIn delay={0.2}>
                 <div className="flex flex-col gap-2">
-                  <h1 className="font-['Inter',_sans-serif] text-3xl md:text-4xl font-light text-stone-900 tracking-wider">
+                  <h1 className="font-['Inter',_sans-serif] text-3xl md:text-4xl font-light text-stone-900">
                     mol
                   </h1>
-                  <p className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mt-1">
+                  <p className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 mt-1">
                     ビルダー 
                   </p>
                 </div>
@@ -93,14 +93,14 @@ export const About = () => {
 
             <FadeIn delay={0.3}>
               <div className="flex flex-col gap-4 pt-6 lg:pt-8 border-t border-stone-100 w-full">
-                <h3 className="font-['Inter',_sans-serif] text-[10px] text-stone-500 tracking-[0.2em] uppercase">
-                  Links & Social
+                <h3 className="font-['Noto_Serif_JP',_serif] text-[10px] text-stone-500">
+                  リンク
                 </h3>
-                <div className="flex flex-col gap-3 font-['Inter',_sans-serif] text-xs md:text-sm tracking-widest text-stone-600">
+                <div className="flex flex-col gap-3 font-['Inter','Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600">
                   <a href="https://x.com/mol_lego" target="_blank" rel="noopener noreferrer" aria-label="X（旧 Twitter）" className="hover:text-stone-900 transition-colors w-fit">X</a>
                   <a href="https://www.instagram.com/mol_lego" target="_blank" rel="noopener noreferrer" className="hover:text-stone-900 transition-colors w-fit">Instagram</a>
                   <a href="https://www.youtube.com/@mamorutanabe1136" target="_blank" rel="noopener noreferrer" className="hover:text-stone-900 transition-colors w-fit">YouTube</a>
-                  <a href="mailto:contact@mamorutanabe.com" className="hover:text-stone-900 transition-colors w-fit">Contact</a>
+                  <a href="mailto:contact@mamorutanabe.com" className="hover:text-stone-900 transition-colors w-fit">お問い合わせ</a>
                 </div>
               </div>
             </FadeIn>
@@ -112,14 +112,14 @@ export const About = () => {
             {/* Concept / Statement */}
             <section className="flex flex-col gap-8 w-full">
               <FadeIn>
-                <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-4 border-b border-stone-200 pb-4">
-                  Introduction
+                <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-4 border-b border-stone-200 pb-4">
+                  自己紹介
                 </h2>
               </FadeIn>
               <FadeIn delay={0.1}>
-                <div className="flex flex-col gap-6 md:gap-8 font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-700 leading-loose tracking-[0.08em] text-justify break-words">
+                <div className="flex flex-col gap-6 md:gap-8 font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-700 leading-loose text-justify break-words">
                   <p>
-                    3メートル級の大型のものから手のひらサイズのものまで、ブロックを使った作品を制作しています。
+                    3メートル級の大型のものから手のひらサイズのものまで、LEGO<sup>&reg;</sup>ブロックを使った作品を制作しています。
                   </p>
                   <p>
                     現在は東大レゴ部に所属し、個人制作に加えて共同制作も行っています。中高時代は灘校レゴ同好会に所属しており、{QE.title}（{formatPiecesInMan(QE)}）や{YASAKA.title}（{formatPiecesInMan(YASAKA)}）などの大型作品を制作・展示してきました。
@@ -137,8 +137,8 @@ export const About = () => {
             {/* Profile / History */}
             <section className="flex flex-col gap-8 w-full">
               <FadeIn>
-                <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-4 border-b border-stone-200 pb-4">
-                  Profile & History
+                <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-4 border-b border-stone-200 pb-4">
+                  経歴
                 </h2>
               </FadeIn>
               <FadeIn delay={0.1}>
@@ -155,10 +155,10 @@ export const About = () => {
                       key={i}
                       className="flex flex-col md:flex-row md:items-baseline py-6 border-b border-stone-100 gap-2 md:gap-8 w-full"
                     >
-                      <span className="font-['Inter',_sans-serif] text-sm text-stone-500 tracking-wider shrink-0 w-30">
+                      <span className="font-['Inter',_sans-serif] text-sm text-stone-500 shrink-0 w-30">
                         {item.year}
                       </span>
-                      <span className="font-['Noto_Serif_JP',_serif] text-sm text-stone-800 tracking-wider leading-relaxed">
+                      <span className="font-['Noto_Serif_JP',_serif] text-sm text-stone-800 leading-relaxed">
                         {item.text}
                       </span>
                     </div>
@@ -170,8 +170,8 @@ export const About = () => {
             {/* Gallery */}
             <section className="flex flex-col gap-8 w-full">
               <FadeIn>
-                <h2 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] uppercase mb-4 border-b border-stone-200 pb-4">
-                  Gallery
+                <h2 className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 mb-4 border-b border-stone-200 pb-4">
+                  写真
                 </h2>
               </FadeIn>
               <FadeIn delay={0.1}>
@@ -180,7 +180,7 @@ export const About = () => {
                     {[
                       { src: imgQE13, src2x: imgQE132x, alt: "組み立ての様子"},
                       { src: about2, src2x: about2, alt: "アトリエ" },
-                      { src: about3, src2x: about32x, alt: "部品の棚" },
+                      { src: about3, src2x: about32x, alt: "レゴ棚" },
                       { src: about6, src2x: about62x, alt: "サグラダ・ファミリア" },
                       { src: about5, src2x: about52x, alt: "デザインした灘レゴTシャツ" },
                       { src: about4, src2x: about42x, alt: "展示会の様子" },

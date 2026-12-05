@@ -26,16 +26,16 @@ export const AboutSection = () => {
           />
         </motion.div>
 
-        <h2 className="font-['Inter',_sans-serif] text-sm md:text-base font-medium tracking-[0.1em] text-stone-900 mb-8 group-hover:text-stone-600 transition-colors">
+        <h2 className="font-['Inter',_sans-serif] text-sm md:text-base font-medium text-stone-900 mb-8 group-hover:text-stone-600 transition-colors">
           mol
         </h2>
       </Link>
       
-      <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-loose tracking-wide font-light max-w-2xl mx-auto mb-16">
-        大型のものから手のひらサイズまで、ブロックで作品を制作しています。
+      <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-600 leading-loose font-light max-w-2xl mx-auto mb-16">
+        大型のものから手のひらサイズまで、LEGO<sup>&reg;</sup>ブロックで作品を制作しています。
       </p>
 
-      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center border-t border-stone-200 pt-16 font-['Inter','Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider text-stone-500">
+      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center border-t border-stone-200 pt-16 font-['Inter','Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-500">
         <Link to="/about" className="hover:text-stone-900 transition-colors">プロフィール</Link>
         <a href="https://x.com/mol_lego" target="_blank" rel="noopener noreferrer" aria-label="X（旧 Twitter）" className="hover:text-stone-900 transition-colors">X</a>
         <a href="https://www.instagram.com/mol_lego" target="_blank" rel="noopener noreferrer" className="hover:text-stone-900 transition-colors">Instagram</a>

@@ -11,12 +11,12 @@ export const ARSection = () => {
           <h2 className="font-['Noto_Serif_JP',_serif] text-3xl md:text-5xl font-light text-stone-900 mb-6 leading-tight">
             AR で実物の大きさに
           </h2>
-          <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-500 leading-loose tracking-wide font-light max-w-md">
+          <p className="font-['Noto_Serif_JP',_serif] text-sm md:text-base text-stone-500 leading-loose font-light max-w-md">
             実物を見ることが難しい大型作品も、AR（拡張現実）を用いて実物大で目の前に呼び出すことができます。スマートフォンで開くと、部屋の中に置いて見られます。
           </p>
 
           <Link to="/ar-viewer" className="mt-12 md:mt-16 group inline-flex items-center gap-6 px-8 py-4 border border-stone-300 hover:border-stone-900 transition-colors">
-            <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider text-stone-800">
+            <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800">
               AR ビューアを開く
             </span>
             <div className="w-6 h-[1px] bg-stone-400 group-hover:w-10 group-hover:bg-stone-900 transition-all duration-300" />

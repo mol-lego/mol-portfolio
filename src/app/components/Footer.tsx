@@ -26,19 +26,19 @@ export const Footer = () => {
           <button
             type="button"
             onClick={handleGoHome}
-            className="font-['Inter',_sans-serif] text-4xl md:text-6xl font-light text-stone-900 tracking-wider"
+            className="font-['Inter',_sans-serif] text-4xl md:text-6xl font-light text-stone-900"
           >
             mol
           </button>
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4 md:gap-6">
             <Link to="/about" className="group flex items-center gap-4 text-stone-500 hover:text-stone-900 transition-colors">
-              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider">
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm">
                 プロフィール
               </span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-300 ease-out" strokeWidth={1.5} />
             </Link>
             <Link to="/process" className="group flex items-center gap-4 text-stone-500 hover:text-stone-900 transition-colors">
-              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider">
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm">
                 制作プロセス
               </span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-300 ease-out" strokeWidth={1.5} />
@@ -47,8 +47,11 @@ export const Footer = () => {
         </div>
         
         <div className="flex flex-col items-center md:items-end gap-6 md:gap-2">
-          <p className="font-['Inter',_sans-serif] text-[10px] text-stone-500 tracking-[0.2em]">
+          <p className="font-['Inter',_sans-serif] text-[10px] text-stone-500">
             © {new Date().getFullYear()} mol
+          </p>
+          <p className="font-['Noto_Serif_JP',_serif] text-[10px] text-stone-500 text-center md:text-right">
+            LEGO<sup>&reg;</sup> はレゴ・グループの商標です。本サイトはレゴ・グループの公式サイトではありません。
           </p>
         </div>
       </motion.div>

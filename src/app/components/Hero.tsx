@@ -40,11 +40,11 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col"
         >
-          <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-normal leading-none tracking-wide text-stone-900 ml-[-2px]">
+          <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-normal leading-none text-stone-900 ml-[-2px]">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-[10px] tracking-[0.2em] uppercase mt-4 text-stone-500 pl-1">
-            作品集
+          <p className="font-['Inter',_sans-serif] text-[10px] mt-4 text-stone-500 pl-1">
+            LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>
 
@@ -70,10 +70,10 @@ export const Hero = () => {
             />
           </div>
           <figcaption className="mt-6 flex flex-col gap-2 pl-1 border-l border-stone-200 ml-1 py-1 px-3">
-            <span className="font-['Noto_Serif_JP',_serif] text-sm font-medium text-stone-800 tracking-[0.1em]">
+            <span className="font-['Noto_Serif_JP',_serif] text-sm font-medium text-stone-800">
               {HERO_WORK.title}
             </span>
-            <span className="font-['Inter',_sans-serif] text-[10px] tracking-widest text-stone-500 uppercase">
+            <span className="font-['Inter',_sans-serif] text-[10px] text-stone-500">
               {HERO_WORK.titleEn} — {HERO_WORK.year}
             </span>
           </figcaption>
@@ -107,11 +107,11 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col shrink-0 mb-16"
         >
-          <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none tracking-[0.08em] text-stone-900 -ml-2">
+          <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none text-stone-900 -ml-2">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-sm lg:text-base tracking-[0.2em] uppercase mt-6 text-stone-500 pl-2">
-            作品集
+          <p className="font-['Inter',_sans-serif] text-sm lg:text-base mt-6 text-stone-500 pl-2">
+            LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>
 
@@ -142,10 +142,10 @@ export const Hero = () => {
           
           <figcaption className="mt-8 flex justify-between items-end shrink-0">
             <div className="flex flex-col gap-2 border-l border-stone-200 pl-4 py-1">
-              <span className="font-['Noto_Serif_JP',_serif] text-base lg:text-lg font-medium text-stone-800 tracking-[0.1em]">
+              <span className="font-['Noto_Serif_JP',_serif] text-base lg:text-lg font-medium text-stone-800">
                 {HERO_WORK.title}
               </span>
-              <span className="font-['Inter',_sans-serif] text-xs lg:text-sm tracking-widest text-stone-500 uppercase">
+              <span className="font-['Inter',_sans-serif] text-xs lg:text-sm text-stone-500">
                 {HERO_WORK.titleEn} — {HERO_WORK.year}
               </span>
             </div>
@@ -162,8 +162,8 @@ export const Hero = () => {
                   className="w-full h-1/2 bg-stone-400 absolute top-0"
                 />
               </div>
-              <span className="text-stone-500 font-['Inter',_sans-serif] text-[10px] uppercase tracking-[0.2em]">
-                Scroll
+              <span className="text-stone-500 font-['Noto_Serif_JP',_serif] text-[10px]">
+                スクロール
               </span>
             </div>
           </figcaption>

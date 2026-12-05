@@ -4,7 +4,8 @@ import { Link } from 'react-router';
 import { cardSrcSet, formatScale, worksInGroup } from '../works.js';
 import { SectionHeading } from './SectionHeading';
 
-const LARGE_WORKS = worksInGroup('large');
+// 新しい順。展示会で最近の作品を見て来た人に、その作品から順に見せる（同じ年は works.js の並び）
+const LARGE_WORKS = [...worksInGroup('large')].sort((a, b) => b.year - a.year);
 
 export const LargeWorks = () => {
   return (
@@ -36,15 +37,15 @@ export const LargeWorks = () => {
             </Link>
 
             <div className="flex flex-col gap-4">
-              <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 tracking-[0.2em] mb-2 md:mb-3 block border-b border-stone-200 pb-2">
+              <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 mb-2 md:mb-3 block border-b border-stone-200 pb-2">
                 No. {work.id}
               </span>
 
               <div className="flex flex-col mb-4 md:mb-5">
-                <h3 className="font-['Noto_Serif_JP',_serif] text-[clamp(1.5rem,5vw,2rem)] font-light text-stone-900 leading-tight tracking-[0.05em] whitespace-nowrap mt-1 md:mt-2">
+                <h3 className="font-['Noto_Serif_JP',_serif] text-[clamp(1.5rem,5vw,2rem)] font-light text-stone-900 leading-tight whitespace-nowrap mt-1 md:mt-2">
                   {work.title}
                 </h3>
-                <h4 className="font-['Inter',_sans-serif] text-xs md:text-sm text-stone-500 tracking-[0.2em] font-light mt-1 md:mt-2 pl-1">
+                <h4 className="font-['Inter',_sans-serif] text-xs md:text-sm text-stone-500 font-light mt-1 md:mt-2 pl-1">
                   {work.titleEn}
                 </h4>
               </div>
@@ -52,7 +53,7 @@ export const LargeWorks = () => {
               <div className="w-full">
                 <div className="space-y-2 md:space-y-4 font-['Inter',_sans-serif] text-xs md:text-sm">
                   <div className="flex justify-between border-b border-stone-100 pb-1.5 md:pb-2">
-                    <span className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-wider text-[10px]">
+                    <span className="font-['Noto_Serif_JP',_serif] text-stone-500 text-[10px]">
                       制作年
                     </span>
                     <span className="text-stone-700">
@@ -60,7 +61,7 @@ export const LargeWorks = () => {
                     </span>
                   </div>
                   <div className="flex justify-between border-b border-stone-100 pb-1.5 md:pb-2">
-                    <span className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-wider text-[10px]">
+                    <span className="font-['Noto_Serif_JP',_serif] text-stone-500 text-[10px]">
                       規模
                     </span>
                     <span className="text-stone-700 text-right">
@@ -69,13 +70,13 @@ export const LargeWorks = () => {
                   </div>
                 </div>
 
-                <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 mt-4 md:mt-5 leading-relaxed tracking-[0.08em] font-light text-justify">
+                <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 mt-4 md:mt-5 leading-relaxed font-light text-justify">
                   {work.summary}
                 </p>
 
                 <Link
                   to={`/work/${work.id}`}
-                  className="mt-5 md:mt-6 inline-block w-fit font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider text-stone-800 border-b border-stone-400 pb-1 hover:border-stone-900 transition-colors"
+                  className="mt-5 md:mt-6 inline-block w-fit font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 border-b border-stone-400 pb-1 hover:border-stone-900 transition-colors"
                 >
                   作品の詳細を見る
                 </Link>

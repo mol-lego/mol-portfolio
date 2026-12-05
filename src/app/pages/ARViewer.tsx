@@ -101,7 +101,7 @@ export const ARViewer = () => {
       <header className="absolute top-0 left-0 w-full p-6 z-50 flex justify-between items-center bg-gradient-to-b from-stone-900/80 to-transparent">
         <div className="flex items-center gap-2">
           <Box className="w-5 h-5 text-stone-300" />
-          <span className="text-xs tracking-[0.2em] font-medium text-stone-300">AR VIEWER</span>
+          <span className="text-xs font-medium text-stone-300">AR ビューア</span>
         </div>
         <Link to="/" className="w-10 h-10 rounded-full bg-stone-800/50 backdrop-blur-md flex items-center justify-center hover:bg-stone-700 transition-colors">
           <X className="w-5 h-5" />
@@ -130,13 +130,13 @@ export const ARViewer = () => {
                     decoding="async"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-900/90 via-stone-900/20 to-transparent flex flex-col justify-end p-6 md:p-10">
-                    <span className="text-stone-200 text-xs tracking-widest mb-2 font-['Inter',_sans-serif]">No. {work.id}</span>
+                    <span className="text-stone-200 text-xs mb-2 font-['Inter',_sans-serif]">No. {work.id}</span>
                     <h2 className="text-2xl md:text-4xl font-['Noto_Serif_JP',_serif] text-stone-100 mb-1">{work.title}</h2>
-                    <h3 className="text-sm md:text-base text-stone-300 font-light mb-6 tracking-wider">{work.titleEn}</h3>
+                    <h3 className="text-sm md:text-base text-stone-300 font-light mb-6">{work.titleEn}</h3>
                     
                     <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-md self-start px-6 py-3 rounded-full border border-white/20 group-hover:bg-white/20 transition-colors">
                       <Box className="w-4 h-4" />
-                      <span className="text-xs font-medium tracking-widest">TAP TO VIEW IN AR</span>
+                      <span className="text-xs font-medium">タップして AR で見る</span>
                     </div>
                   </div>
                 </motion.div>
@@ -161,8 +161,8 @@ export const ARViewer = () => {
           </div>
         </div>
 
-        <p className="text-stone-400 text-xs tracking-[0.2em] uppercase mt-14 hidden md:block">
-          Swipe to explore • Tap to view in AR
+        <p className="text-stone-400 text-xs mt-14 hidden md:block">
+          左右に送って作品を選び、タップして AR で見る
         </p>
       </div>
 
