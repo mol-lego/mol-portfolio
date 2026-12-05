@@ -41,7 +41,7 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col"
         >
-          <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-normal leading-none tracking-[0.04em] text-stone-900 ml-[-2px]">
+          <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-medium leading-none tracking-[0.04em] text-stone-900 ml-[-2px]">
             mol
           </h1>
           <p className="font-['Inter',_sans-serif] text-lg mt-3 text-stone-800 pl-1">
