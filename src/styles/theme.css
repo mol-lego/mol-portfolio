@@ -137,6 +137,21 @@
     font-size: var(--font-size);
   }
 
+  /* 字間は和文（Noto Serif JP）にだけ控えめに付ける。明朝は詰めると窮屈に見えるため。
+     英文（Inter）は広げると飾りのラベルに見えるので、標準のままにする */
+  [class*="Noto_Serif_JP"] {
+    letter-spacing: 0.05em;
+  }
+
+  :is(h1, h2, h3)[class*="Noto_Serif_JP"],
+  [class*="Noto_Serif_JP"] :is(h1, h2, h3) {
+    letter-spacing: 0.08em;
+  }
+
+  [class*="'Inter',_sans-serif"] {
+    letter-spacing: normal;
+  }
+
   h1 {
     font-size: var(--text-2xl);
     font-weight: var(--font-weight-medium);
