@@ -44,7 +44,7 @@ export const Hero = () => {
           <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-medium leading-none tracking-[0.04em] text-stone-900 ml-[-2px]">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-lg mt-3 text-stone-800 pl-1">
+          <p className="font-['Inter',_sans-serif] text-lg mt-3 text-stone-800">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>
@@ -70,7 +70,7 @@ export const Hero = () => {
               fetchPriority="high"
             />
           </div>
-          <figcaption className="mt-4 flex flex-col gap-2 pl-1 border-l border-stone-200 ml-1 py-1 px-3">
+          <figcaption className="mt-4 flex flex-col gap-2 border-l border-stone-200 py-1 pl-3">
             <span className="font-['Noto_Serif_JP',_serif] text-sm font-medium text-stone-800">
               {HERO_WORK.title}
             </span>
@@ -92,7 +92,7 @@ export const Hero = () => {
           <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none tracking-[0.04em] text-stone-900 -ml-2">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-xl lg:text-2xl mt-6 text-stone-800 pl-2">
+          <p className="font-['Inter',_sans-serif] text-xl lg:text-2xl mt-6 text-stone-800">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>
