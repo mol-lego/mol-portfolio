@@ -33,7 +33,8 @@ export const Hero = () => {
   return (
     <section ref={containerRef} className="w-full relative">
       {/* --- Mobile Editorial Layout --- */}
-      <div className="md:hidden w-full flex flex-col justify-between bg-transparent px-6 pt-28 pb-8 min-h-[82svh]">
+      {/* スマホで見る人はせっかちなので、最初の画面の下に次の節（大型作品）が少し覗く高さにする */}
+      <div className="md:hidden w-full flex flex-col bg-transparent px-6 pt-16 pb-6">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
@@ -43,7 +44,7 @@ export const Hero = () => {
           <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-normal leading-none tracking-[0.04em] text-stone-900 ml-[-2px]">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-sm mt-4 text-stone-700 pl-1">
+          <p className="font-['Inter',_sans-serif] text-lg mt-3 text-stone-800 pl-1">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>
@@ -52,7 +53,7 @@ export const Hero = () => {
           initial={{ opacity: 0 }}
           animate={{ opacity: isPhotoLoaded ? 1 : 0 }}
           transition={{ duration: 1.5, delay: 0.4 }}
-          className="w-full flex flex-col my-auto py-12"
+          className="w-full flex flex-col pt-8"
         >
           <div className="w-full flex items-center justify-center overflow-hidden bg-stone-100/50">
               <img
@@ -69,7 +70,7 @@ export const Hero = () => {
               fetchPriority="high"
             />
           </div>
-          <figcaption className="mt-6 flex flex-col gap-2 pl-1 border-l border-stone-200 ml-1 py-1 px-3">
+          <figcaption className="mt-4 flex flex-col gap-2 pl-1 border-l border-stone-200 ml-1 py-1 px-3">
             <span className="font-['Noto_Serif_JP',_serif] text-sm font-medium text-stone-800">
               {HERO_WORK.title}
             </span>
@@ -78,25 +79,6 @@ export const Hero = () => {
             </span>
           </figcaption>
         </motion.figure>
-
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.5, duration: 1 }}
-          className="w-full flex justify-center h-12"
-        >
-          <div className="w-[1px] h-full bg-stone-200 overflow-hidden relative">
-            <motion.div
-              animate={{ y: ["-100%", "200%"] }}
-              transition={{
-                duration: 2.5,
-                repeat: Infinity,
-                ease: "linear",
-              }}
-              className="w-full h-1/2 bg-stone-400 absolute top-0"
-            />
-          </div>
-        </motion.div>
       </div>
 
       {/* --- Desktop Editorial Layout --- */}
@@ -110,7 +92,7 @@ export const Hero = () => {
           <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none tracking-[0.04em] text-stone-900 -ml-2">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-base lg:text-lg mt-6 text-stone-700 pl-2">
+          <p className="font-['Inter',_sans-serif] text-xl lg:text-2xl mt-6 text-stone-800 pl-2">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>

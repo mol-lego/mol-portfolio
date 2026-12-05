@@ -9,7 +9,7 @@ const LARGE_WORKS = [...worksInGroup('large')].sort((a, b) => b.year - a.year);
 
 export const LargeWorks = () => {
   return (
-    <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto py-16 md:py-32 border-t border-stone-200">
+    <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto pt-8 pb-16 md:py-32 border-t border-stone-200">
       <SectionHeading>大型作品</SectionHeading>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
