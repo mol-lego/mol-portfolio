@@ -20,9 +20,10 @@ export const Footer = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className="w-full max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center md:items-end gap-10 md:gap-16"
+        // 幅の上限はほかの節（1400px から左右の余白 48px を引いた幅）と同じにして、左端をそろえる
+        className="w-full max-w-[1304px] mx-auto flex flex-col md:flex-row justify-between items-stretch md:items-end gap-10 md:gap-16"
       >
-        <div className="flex flex-col items-center md:items-start text-center md:text-left gap-5">
+        <div className="flex flex-col items-start text-left gap-5">
           <button
             type="button"
             onClick={handleGoHome}
@@ -30,7 +31,7 @@ export const Footer = () => {
           >
             mol
           </button>
-          <div className="flex flex-col items-center md:items-start text-center md:text-left gap-3 md:gap-4">
+          <div className="flex flex-col items-start text-left gap-3 md:gap-4">
             <Link to="/about" className="group flex items-center gap-4 text-stone-500 hover:text-stone-900 transition-colors">
               <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm">
                 プロフィール
@@ -46,11 +47,12 @@ export const Footer = () => {
           </div>
         </div>
         
-        <div className="flex flex-col items-center md:items-end gap-2">
+        {/* © と商標の注記は、スマホでもデスクトップでも右下に小さく置く */}
+        <div className="flex flex-col items-end text-right gap-1">
           <p className="font-['Inter',_sans-serif] text-[10px] text-stone-500">
             © {new Date().getFullYear()} mol
           </p>
-          <p className="font-['Noto_Serif_JP',_serif] text-[8px] text-stone-400 text-center md:text-right">
+          <p className="font-['Noto_Serif_JP',_serif] text-[0.5625rem] leading-snug text-stone-400">
             LEGO<sup>&reg;</sup> はレゴ・グループの商標です。本サイトはレゴ・グループの公式サイトではありません。
           </p>
         </div>
