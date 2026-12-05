@@ -62,7 +62,7 @@ export const LargeWorks = () => {
                   </div>
                   <div className="flex justify-between border-b border-stone-100 pb-1.5 md:pb-2">
                     <span className="font-['Noto_Serif_JP',_serif] text-stone-500 text-[10px]">
-                      規模
+                      サイズ
                     </span>
                     <span className="text-stone-700 text-right">
                       {formatScale(work)}

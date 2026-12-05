@@ -265,7 +265,7 @@ export const SameScale = () => {
       <SectionHeading>同じ縮尺で</SectionHeading>
 
       <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 leading-relaxed font-light">
-        大型作品4点と、各段の左端の 2×4 ブロックを同じ縮尺で描いています。
+        大型作品 4 点を同じ縮尺で並べました。各段の左端にある小さな部品は、2×4 のブロック 1 個です。
       </p>
 
       <div className="mt-12 md:mt-20 flex flex-col gap-12 md:gap-24">

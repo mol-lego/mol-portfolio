@@ -98,7 +98,7 @@ export const SmallWorks = () => {
                     </div>
                     <div className="flex justify-between border-b border-stone-100 pb-1 md:pb-1.5">
                       <span className="font-['Noto_Serif_JP',_serif] text-stone-500 text-[11px] leading-4">
-                        規模
+                        サイズ
                       </span>
                       <span className="text-stone-700 text-right">
                         {formatScale(work)}
