@@ -40,10 +40,10 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col"
         >
-          <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-normal leading-none text-stone-900 ml-[-2px]">
+          <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-normal leading-none tracking-[0.04em] text-stone-900 ml-[-2px]">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-[10px] mt-4 text-stone-500 pl-1">
+          <p className="font-['Inter',_sans-serif] text-sm mt-4 text-stone-700 pl-1">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>
@@ -107,10 +107,10 @@ export const Hero = () => {
           transition={{ duration: 1, ease: "easeOut" }}
           className="flex flex-col shrink-0 mb-16"
         >
-          <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none text-stone-900 -ml-2">
+          <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none tracking-[0.04em] text-stone-900 -ml-2">
             mol
           </h1>
-          <p className="font-['Inter',_sans-serif] text-sm lg:text-base mt-6 text-stone-500 pl-2">
+          <p className="font-['Inter',_sans-serif] text-base lg:text-lg mt-6 text-stone-700 pl-2">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </motion.div>

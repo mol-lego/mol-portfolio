@@ -26,7 +26,7 @@ export const Footer = () => {
           <button
             type="button"
             onClick={handleGoHome}
-            className="font-['Inter',_sans-serif] text-4xl md:text-6xl font-light text-stone-900"
+            className="font-['Inter',_sans-serif] text-4xl md:text-6xl font-light tracking-[0.04em] text-stone-900"
           >
             mol
           </button>
