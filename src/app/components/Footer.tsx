@@ -32,14 +32,14 @@ export const Footer = () => {
           </button>
           <div className="flex flex-col items-center md:items-start text-center md:text-left gap-4 md:gap-6">
             <Link to="/about" className="group flex items-center gap-4 text-stone-500 hover:text-stone-900 transition-colors">
-              <span className="font-['Inter',_sans-serif] text-xs font-medium tracking-[0.2em] uppercase">
-                About me
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider">
+                プロフィール
               </span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-300 ease-out" strokeWidth={1.5} />
             </Link>
             <Link to="/process" className="group flex items-center gap-4 text-stone-500 hover:text-stone-900 transition-colors">
-              <span className="font-['Inter',_sans-serif] text-xs font-medium tracking-[0.2em] uppercase">
-                Creation Process
+              <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider">
+                制作プロセス
               </span>
               <ArrowRight className="w-4 h-4 transform group-hover:translate-x-2 transition-transform duration-300 ease-out" strokeWidth={1.5} />
             </Link>

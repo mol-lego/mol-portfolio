@@ -35,11 +35,11 @@ export const AboutSection = () => {
         大型のものから手のひらサイズまで、ブロックで作品を制作しています。
       </p>
 
-      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center border-t border-stone-200 pt-16 font-['Inter',_sans-serif] text-xs tracking-widest uppercase text-stone-500">
-        <Link to="/about" className="hover:text-stone-900 transition-colors">About Me</Link>
+      <div className="flex flex-col md:flex-row gap-8 md:gap-16 items-center border-t border-stone-200 pt-16 font-['Inter','Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider text-stone-500">
+        <Link to="/about" className="hover:text-stone-900 transition-colors">プロフィール</Link>
         <a href="https://x.com/mol_lego" target="_blank" rel="noopener noreferrer" aria-label="X（旧 Twitter）" className="hover:text-stone-900 transition-colors">X</a>
         <a href="https://www.instagram.com/mol_lego" target="_blank" rel="noopener noreferrer" className="hover:text-stone-900 transition-colors">Instagram</a>
-        <a href="mailto:contact@mamorutanabe.com" className="hover:text-stone-900 transition-colors">Contact</a>
+        <a href="mailto:contact@mamorutanabe.com" className="hover:text-stone-900 transition-colors">お問い合わせ</a>
       </div>
     </section>
   );

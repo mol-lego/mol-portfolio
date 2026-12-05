@@ -4,6 +4,7 @@ import { BRICK, FLOOR_GAP_CM, getRender, renderSize, renderSrc, renderSrcSet, ty
 import { cardSrcSet, formatScale, smallWorksSizeRange, worksInGroup } from '../works.js';
 import { Brick } from './Brick';
 import { ScaleCaption } from './SameScale';
+import { SectionHeading } from './SectionHeading';
 
 // 写真の縦横比と、格子の中の幅・ずらし（slug ごと）
 const LAYOUT: Record<string, { aspect: string; colSpan: string; offset?: string }> = {
@@ -62,17 +63,7 @@ const actualImageStyle = (render: Render): React.CSSProperties => ({
  */
 const ActualSizeBand = () => (
   <div className="mt-24 md:mt-40">
-    <div className="flex items-center gap-6 mb-6 md:mb-8">
-      <div className="flex flex-col gap-1">
-        <h3 className="font-['Inter',_sans-serif] text-xs md:text-sm font-medium tracking-[0.3em] uppercase text-stone-900">
-          Actual Size
-        </h3>
-        <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-widest">
-          実物大
-        </p>
-      </div>
-      <div className="h-[1px] bg-stone-300 flex-1" />
-    </div>
+    <SectionHeading as="h3">実物大</SectionHeading>
 
     <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 leading-relaxed tracking-[0.08em] font-light">
       画面上でほぼ実物の大きさです（96dpi 換算）。横にスクロールできます。
@@ -159,17 +150,7 @@ export const SmallWorks = () => {
   return (
     <>
       <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto py-24 md:py-40 border-t border-stone-200">
-        <div className="flex items-center gap-6 mb-6 md:mb-8">
-          <div className="flex flex-col gap-1">
-            <h2 className="font-['Inter',_sans-serif] text-xs md:text-sm font-medium tracking-[0.3em] uppercase text-stone-900">
-              Small Works
-            </h2>
-            <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-widest">
-              {smallWorksSizeRange()}くらいの小さな作品
-            </p>
-          </div>
-          <div className="h-[1px] bg-stone-300 flex-1" />
-        </div>
+        <SectionHeading note={`${smallWorksSizeRange()}くらい`}>小さな作品</SectionHeading>
 
         {/* Editorially staggered grid */}
         <div className="grid grid-cols-1 md:grid-cols-9 gap-y-16 md:gap-x-12 lg:gap-x-24">
@@ -216,16 +197,16 @@ export const SmallWorks = () => {
                 <div className="w-full">
                   <div className="space-y-1 md:space-y-2 font-['Inter',_sans-serif] text-[10px] md:text-xs">
                     <div className="flex justify-between border-b border-stone-100 pb-1 md:pb-1.5">
-                      <span className="text-stone-500 uppercase tracking-widest text-[11px] leading-4">
-                        Year
+                      <span className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-wider text-[11px] leading-4">
+                        制作年
                       </span>
                       <span className="text-stone-700">
                         {work.year}
                       </span>
                     </div>
                     <div className="flex justify-between border-b border-stone-100 pb-1 md:pb-1.5">
-                      <span className="text-stone-500 uppercase tracking-widest text-[11px] leading-4">
-                        Scale
+                      <span className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-wider text-[11px] leading-4">
+                        規模
                       </span>
                       <span className="text-stone-700 text-right">
                         {formatScale(work)}

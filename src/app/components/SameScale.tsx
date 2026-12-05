@@ -11,6 +11,7 @@ import {
 } from "../renderImages";
 import { getWorkBySlug, type Work } from "../works.js";
 import { Brick } from "./Brick";
+import { SectionHeading } from "./SectionHeading";
 
 /** 作品名　年 / 寸法（「同じ縮尺で」と「実物大」の各図の下に置く1行） */
 export const ScaleCaption = ({
@@ -261,17 +262,7 @@ export const SameScale = () => {
 
   return (
     <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto py-24 md:py-40 border-t border-stone-200">
-      <div className="flex items-center gap-6 mb-6 md:mb-8">
-        <div className="flex flex-col gap-1">
-          <h2 className="font-['Inter',_sans-serif] text-xs md:text-sm font-medium tracking-[0.3em] uppercase text-stone-900">
-            Same Scale
-          </h2>
-          <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-widest">
-            同じ縮尺で
-          </p>
-        </div>
-        <div className="h-[1px] bg-stone-300 flex-1" />
-      </div>
+      <SectionHeading>同じ縮尺で</SectionHeading>
 
       <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 leading-relaxed tracking-[0.08em] font-light">
         大型作品4点と、各段の左端の 2×4 ブロックを同じ縮尺で描いています。

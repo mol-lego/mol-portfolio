@@ -2,23 +2,14 @@ import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { cardSrcSet, formatScale, worksInGroup } from '../works.js';
+import { SectionHeading } from './SectionHeading';
 
 const LARGE_WORKS = worksInGroup('large');
 
 export const LargeWorks = () => {
   return (
     <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto py-16 md:py-32 border-t border-stone-200">
-      <div className="flex items-center gap-6 mb-6 md:mb-8">
-        <div className="flex flex-col gap-1">
-          <h2 className="font-['Inter',_sans-serif] text-xs md:text-sm font-medium tracking-[0.3em] uppercase text-stone-900">
-            Large Works
-          </h2>
-          <p className="font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-500 tracking-widest">
-            大型作品
-          </p>
-        </div>
-        <div className="h-[1px] bg-stone-300 flex-1" />
-      </div>
+      <SectionHeading>大型作品</SectionHeading>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
         {LARGE_WORKS.map((work, idx) => (
@@ -61,16 +52,16 @@ export const LargeWorks = () => {
               <div className="w-full">
                 <div className="space-y-2 md:space-y-4 font-['Inter',_sans-serif] text-xs md:text-sm">
                   <div className="flex justify-between border-b border-stone-100 pb-1.5 md:pb-2">
-                    <span className="text-stone-500 uppercase tracking-widest text-[10px]">
-                      Year
+                    <span className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-wider text-[10px]">
+                      制作年
                     </span>
                     <span className="text-stone-700">
                       {work.year}
                     </span>
                   </div>
                   <div className="flex justify-between border-b border-stone-100 pb-1.5 md:pb-2">
-                    <span className="text-stone-500 uppercase tracking-widest text-[10px]">
-                      Scale
+                    <span className="font-['Noto_Serif_JP',_serif] text-stone-500 tracking-wider text-[10px]">
+                      規模
                     </span>
                     <span className="text-stone-700 text-right">
                       {formatScale(work)}
@@ -84,14 +75,9 @@ export const LargeWorks = () => {
 
                 <Link
                   to={`/work/${work.id}`}
-                  className="mt-4 md:mt-5 group inline-flex items-center gap-3 md:gap-4 w-fit hover:opacity-70 transition-opacity"
+                  className="mt-5 md:mt-6 inline-block w-fit font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider text-stone-800 border-b border-stone-400 pb-1 hover:border-stone-900 transition-colors"
                 >
-                  <div className="w-8 h-8 md:w-10 md:h-10 rounded-full border border-stone-300 flex items-center justify-center transition-colors group-hover:border-stone-400">
-                    <div className="w-1.5 h-1.5 md:w-2 md:h-2 bg-stone-900 rounded-full group-hover:scale-150 transition-transform duration-300" />
-                  </div>
-                  <span className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm tracking-wider text-stone-800">
-                    作品の詳細を見る
-                  </span>
+                  作品の詳細を見る
                 </Link>
               </div>
             </div>
