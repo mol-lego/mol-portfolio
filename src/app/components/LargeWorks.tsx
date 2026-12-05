@@ -9,20 +9,21 @@ const LARGE_WORKS = [...worksInGroup('large')].sort((a, b) => b.year - a.year);
 
 export const LargeWorks = () => {
   return (
-    <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto pt-8 pb-16 md:py-32 border-t border-stone-200">
+    <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto pt-16 pb-16 md:py-32 border-t border-stone-200">
       <SectionHeading>大型作品</SectionHeading>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-24">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
         {LARGE_WORKS.map((work, idx) => (
           <motion.article 
             key={work.id}
             initial={{ opacity: 0, y: 40 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "0px" }}
+            // 下に 80px 広げて判定する。スマホの冒頭の下に覗く最初の写真も、スクロールの前から出す
+            viewport={{ once: true, margin: "0px 0px 80px 0px" }}
             transition={{ duration: 0.8, delay: (idx % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="group cursor-pointer"
           >
-            <Link to={`/work/${work.id}`} className="block aspect-[4/3] w-full overflow-hidden bg-stone-100 mb-8 relative">
+            <Link to={`/work/${work.id}`} className="block aspect-[4/3] w-full overflow-hidden bg-stone-100 mb-4 relative">
               <img
                 src={work.card.src}
                 srcSet={cardSrcSet(work.card)}
@@ -37,12 +38,12 @@ export const LargeWorks = () => {
             </Link>
 
             <div className="flex flex-col gap-4">
-              <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 mb-2 md:mb-3 block border-b border-stone-200 pb-2">
+              <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 block border-b border-stone-200 pb-2">
                 No. {work.id}
               </span>
 
               <div className="flex flex-col mb-4 md:mb-5">
-                <h3 className="font-['Noto_Serif_JP',_serif] text-[clamp(1.5rem,5vw,2rem)] font-light text-stone-900 leading-tight whitespace-nowrap mt-1 md:mt-2">
+                <h3 className="font-['Noto_Serif_JP',_serif] text-[clamp(1.25rem,4.5vw,1.75rem)] font-light text-stone-900 leading-tight whitespace-nowrap">
                   {work.title}
                 </h3>
                 <h4 className="font-['Inter',_sans-serif] text-xs md:text-sm text-stone-500 font-light mt-1 md:mt-2 pl-1">

@@ -1,8 +1,9 @@
 import React from 'react';
 
-/** 節の見出しの文字。罫線を引かない節（記録）でも同じ文字にする */
+/** 節の見出しの文字。罫線を引かない節（記録）でも同じ文字にする。
+ *  節の区切りが分かるよう、中の作品名（大型作品で 20〜28px）より大きくする */
 export const sectionHeadingText =
-  "font-['Noto_Serif_JP',_serif] text-base md:text-xl font-medium text-stone-900";
+  "font-['Noto_Serif_JP',_serif] text-2xl md:text-4xl font-medium text-stone-900";
 
 type SectionHeadingProps = {
   /** 節の中の小見出しは h3 */

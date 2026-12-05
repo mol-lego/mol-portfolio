@@ -34,7 +34,7 @@ export const Hero = () => {
     <section ref={containerRef} className="w-full relative">
       {/* --- Mobile Editorial Layout --- */}
       {/* スマホで見る人はせっかちなので、最初の画面の下に次の節（大型作品）が少し覗く高さにする */}
-      <div className="md:hidden w-full flex flex-col bg-transparent px-6 pt-16 pb-6">
+      <div className="md:hidden w-full flex flex-col bg-transparent px-6 pt-12 pb-10">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}

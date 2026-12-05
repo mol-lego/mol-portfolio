@@ -58,7 +58,7 @@ export const SmallWorks = () => {
               <button
                 type="button"
                 onClick={() => setExpandedImage({ src: work.card.src, src2x: work.card.src2x, alt: work.title })}
-                className={`w-full overflow-hidden bg-stone-100 mb-6 ${work.aspect} relative text-left cursor-zoom-in`}
+                className={`w-full overflow-hidden bg-stone-100 mb-3 ${work.aspect} relative text-left cursor-zoom-in`}
                 aria-label={`${work.title} を拡大表示`}
               >
                 <img
@@ -73,12 +73,12 @@ export const SmallWorks = () => {
               </button>
               
               <div className="flex flex-col gap-4 group-hover:opacity-90 transition-opacity">
-                <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 mb-1 md:mb-2 block border-b border-stone-200 pb-2">
+                <span className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 block border-b border-stone-200 pb-2">
                   No. {work.id}
                 </span>
 
                 <div className="flex flex-col mb-3 md:mb-4">
-                  <h3 className="font-['Noto_Serif_JP',_serif] text-lg md:text-xl font-light text-stone-900 leading-tight whitespace-nowrap mt-1 md:mt-2">
+                  <h3 className="font-['Noto_Serif_JP',_serif] text-lg md:text-xl font-light text-stone-900 leading-tight whitespace-nowrap">
                     {work.title}
                   </h3>
                   <h4 className="font-['Inter',_sans-serif] text-[10px] md:text-xs text-stone-500 font-light mt-1 md:mt-1.5 pl-1">
