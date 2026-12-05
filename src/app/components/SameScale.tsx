@@ -262,10 +262,10 @@ export const SameScale = () => {
 
   return (
     <section className="px-6 md:px-12 w-full max-w-[1400px] mx-auto py-24 md:py-40 border-t border-stone-200">
-      <SectionHeading>同じ縮尺で</SectionHeading>
+      <SectionHeading>作品サイズ</SectionHeading>
 
       <p className="font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-600 leading-relaxed font-light">
-        大型作品 4 点を同じ縮尺で並べました。各段の左端にある小さな部品は、2×4 のブロック 1 個です。
+        大型作品4つを、同じ縮尺で並べています。左下にある小さな赤いパーツは2x4ブロックです。
       </p>
 
       <div className="mt-12 md:mt-20 flex flex-col gap-12 md:gap-24">
