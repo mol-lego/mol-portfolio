@@ -95,11 +95,11 @@ export const Header = () => {
 
       <div className="relative w-full max-w-[1400px] px-6 py-4 md:px-12 md:py-6 flex justify-between items-center mx-auto">
         {/* Left side: mol log and periphery is clickable */}
-        <Link to="/" className="relative flex flex-col gap-1 pointer-events-auto transition-opacity duration-300 hover:opacity-100 opacity-80 before:absolute before:-inset-4 before:content-['']">
-          <h2 className="font-['Inter',_sans-serif] text-sm md:text-base font-medium tracking-[0.04em]">
+        <Link to="/" className="relative flex flex-col gap-0.5 pointer-events-auto transition-opacity duration-300 hover:opacity-100 opacity-80 before:absolute before:-inset-4 before:content-['']">
+          <h2 className="font-['Inter',_sans-serif] text-sm md:text-base font-medium leading-tight tracking-[0.08em]">
             mol
           </h2>
-          <p className="font-['Inter',_sans-serif] text-[10px] md:text-sm mt-1 whitespace-nowrap">
+          <p className="font-['Inter',_sans-serif] text-[9px] leading-tight whitespace-nowrap">
             LEGO<sup>&reg;</sup>作品集
           </p>
         </Link>
