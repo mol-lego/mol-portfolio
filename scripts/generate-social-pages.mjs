@@ -45,7 +45,6 @@ const home = {
         "@id": `${siteUrl}/#website`,
         url: `${siteUrl}/`,
         name: SITE_NAME,
-        alternateName: HOME_TITLE,
         inLanguage: "ja",
         author: { "@id": `${siteUrl}/#mol` },
       },
@@ -53,6 +52,9 @@ const home = {
         "@type": "Person",
         "@id": `${siteUrl}/#mol`,
         name: SITE_NAME,
+        // 「mol」1 語は単位のモルや商船三井と重なるので、ほかと重ならない呼び名と、何をする人かを添える
+        alternateName: ["mol_lego", "molbuild"],
+        description: "LEGO® ブロックで作品を制作するビルダー",
         url: `${siteUrl}/about/`,
         sameAs: profiles,
       },
