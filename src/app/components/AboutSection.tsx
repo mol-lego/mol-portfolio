@@ -1,7 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router';
-import profileImage from '../../assets/optimized/profile.jpg';
-import profileImage2x from '../../assets/optimized/profile@2x.jpg';
+import { photoSrc, photoSrcSet } from '../photos.js';
 import { SectionHeading } from './SectionHeading';
 
 /** トップのプロフィールの節。ほかの節と同じく、見出しと罫線から始めて左に揃える */
@@ -13,8 +12,8 @@ export const AboutSection = () => {
       <Link to="/about" className="group inline-flex items-center gap-4 md:gap-6 mb-5 md:mb-6">
         <div className="w-16 h-16 md:w-24 md:h-24 rounded-full overflow-hidden bg-stone-100 shrink-0">
           <img
-            src={profileImage}
-            srcSet={`${profileImage} 1x, ${profileImage2x} 2x`}
+            src={photoSrc("profile")}
+            srcSet={photoSrcSet("profile")}
             sizes="(min-width: 768px) 96px, 64px"
             alt="mol のプロフィール写真"
             className="w-full h-full object-cover"

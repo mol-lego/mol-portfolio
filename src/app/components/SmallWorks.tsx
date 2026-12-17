@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-import { cardSrcSet, formatScale, smallWorksSizeRange, worksInGroup } from '../works.js';
+import { formatScale, smallWorksSizeRange, worksInGroup } from '../works.js';
+import { photoSrc, photoSrcSet } from '../photos.js';
 import { SectionHeading } from './SectionHeading';
 
 // 写真の縦横比と、格子の中の幅・ずらし（slug ごと）
@@ -15,8 +16,7 @@ const SMALL_WORKS = worksInGroup('small').map((work) => ({ ...work, ...LAYOUT[wo
 
 export const SmallWorks = () => {
   const [expandedImage, setExpandedImage] = useState<{
-    src: string;
-    src2x?: string;
+    photo: string;
     alt: string;
   } | null>(null);
 
@@ -57,14 +57,14 @@ export const SmallWorks = () => {
             >
               <button
                 type="button"
-                onClick={() => setExpandedImage({ src: work.card.src, src2x: work.card.src2x, alt: work.title })}
+                onClick={() => setExpandedImage({ photo: work.card.photo, alt: work.title })}
                 className={`w-full overflow-hidden bg-stone-100 mb-3 ${work.aspect} relative text-left cursor-zoom-in`}
                 aria-label={`${work.title} を拡大表示`}
               >
                 <img
-                  src={work.card.src}
-                  srcSet={cardSrcSet(work.card)}
-                  sizes="(min-width: 768px) 45vw, 100vw"
+                  src={photoSrc(work.card.photo)}
+                  srcSet={photoSrcSet(work.card.photo)}
+                  sizes="(min-width: 768px) 45vw, calc(100vw - 48px)"
                   alt={work.title}
                   className="w-full h-full object-cover transition-transform duration-[1.5s] ease-out group-hover:scale-105"
                   loading="lazy"
@@ -125,8 +125,8 @@ export const SmallWorks = () => {
           <div className="mx-auto flex h-full w-full max-w-6xl items-center justify-center">
             <figure className="flex max-w-[90vw] flex-col items-center gap-4">
             <img
-              src={expandedImage.src}
-              srcSet={cardSrcSet(expandedImage)}
+              src={photoSrc(expandedImage.photo)}
+              srcSet={photoSrcSet(expandedImage.photo)}
               sizes="100vw"
               alt={expandedImage.alt}
               className="h-auto max-h-[72vh] max-w-[90vw] object-contain shadow-2xl md:max-h-[78vh] md:max-w-[80vw]"

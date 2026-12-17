@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
-import imgHero from "../../assets/optimized/msqe1-hero.jpg";
-import imgHero2x from "../../assets/optimized/msqe1-hero@2x.jpg";
+import { photoSrc, photoSrcSet } from "../photos.js";
+import { HERO_PHOTO, HERO_SIZES } from "../hero.js";
 import { usePhotoLoaded } from "../usePhotoLoaded";
 import { getWork } from "../works.js";
 
@@ -10,7 +10,6 @@ const HERO_WORK = getWork("01")!;
 
 export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  const heroSizes = "(min-width: 768px) 1400px, 100vw";
   // 文字はすぐに描き、写真は読み込みが終わってからフェードインする
   const { loaded: isPhotoLoaded, photoProps } = usePhotoLoaded();
 
@@ -58,9 +57,9 @@ export const Hero = () => {
           <div className="w-full flex items-center justify-center overflow-hidden bg-stone-100/50">
               <img
                 {...photoProps}
-                src={imgHero}
-                srcSet={`${imgHero} 1x, ${imgHero2x} 2x`}
-                sizes="100vw"
+                src={photoSrc(HERO_PHOTO)}
+                srcSet={photoSrcSet(HERO_PHOTO)}
+                sizes={HERO_SIZES}
                 width={1400}
                 height={933}
               alt="MS Queen Elizabeth - Exhibition"
@@ -110,9 +109,9 @@ export const Hero = () => {
             >
               <img
                 {...photoProps}
-                src={imgHero}
-                srcSet={`${imgHero} 1x, ${imgHero2x} 2x`}
-                sizes={heroSizes}
+                src={photoSrc(HERO_PHOTO)}
+                srcSet={photoSrcSet(HERO_PHOTO)}
+                sizes={HERO_SIZES}
                 alt="MS Queen Elizabeth - Exhibition"
                 className="w-full h-full object-cover object-[center_40%] transition-transform duration-[2s] ease-out group-hover:scale-105"
                 loading="eager"

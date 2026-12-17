@@ -78,7 +78,8 @@ const buildPageHtml = (template, page) => {
   const description = page.description || defaultDescription;
   const imageUrl = `${siteUrl}${page.ogImagePath}`;
 
-  let html = template;
+  // トップの冒頭の写真の先読み（vite.config.ts の preloadHero）は、ほかのページでは要らない
+  let html = replaceTag(template, /\s*<link [^>]*data-hero-preload[^>]*>/, "");
   html = replaceTag(
     html,
     /<title>.*?<\/title>/,

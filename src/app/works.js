@@ -14,8 +14,8 @@
 
 /**
  * @typedef {object} WorkImage
- * @property {string} src      等倍（1x）の画像
- * @property {string} [src2x]  高解像度（2x）の画像
+ * @property {string} photo    写真の名前。src/assets/web/<photo>-<幅>.webp（scripts/make-photos.py が書き出す）。
+ *                             URL への変換は src/app/photos.js（Vite でしか読めないため、ここでは名前だけ持つ）
  */
 
 /**
@@ -58,10 +58,7 @@ export const works = [
     group: "large",
     summary:
       "初めて制作した大型作品。設計・組み立てに1年を費やしました。灘校レゴ同好会時代の作品です。",
-    card: {
-      src: new URL("../assets/optimized/msqe2-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/msqe2-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "msqe2-card" },
     detail: true,
     main: {
       src: new URL("../assets/optimized/workdetail/msqe1.jpg", import.meta.url).href,
@@ -84,10 +81,7 @@ export const works = [
     group: "large",
     summary:
       "灘レゴOB・現東大レゴ部の4人での合作。街並みの窓・扉だけで100種類を超えるデザインを使っています。東大の駒場祭をはじめ各地で展示しました。",
-    card: {
-      src: new URL("../assets/optimized/venice1-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/venice1-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "venice1-card" },
     detail: true,
     main: {
       src: new URL("../assets/optimized/workdetail/venice1.jpg", import.meta.url).href,
@@ -111,9 +105,7 @@ export const works = [
     piecesApprox: false,
     group: "large",
     summary: "京都・祇園の象徴的な存在とも言える楼門。灘校レゴ同好会時代の作品。",
-    card: {
-      src: new URL("../assets/yasaka3.jpeg", import.meta.url).href,
-    },
+    card: { photo: "yasaka3-card" },
     detail: true,
     main: {
       src: new URL("../assets/optimized/workdetail/yasaka1.jpg", import.meta.url).href,
@@ -136,10 +128,7 @@ export const works = [
     group: "large",
     summary:
       "ハワイ諸島の火山を再現した作品。初めてご依頼をいただいて制作した作品であり、電飾が施されています。「『レゴ®ブロック』で作った世界遺産展」に参加しました。",
-    card: {
-      src: new URL("../assets/optimized/hawaii1-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/hawaii1-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "hawaii1-card" },
     detail: true,
     main: {
       src: new URL("../assets/optimized/workdetail/hawaii2.jpg", import.meta.url).href,
@@ -161,10 +150,7 @@ export const works = [
     group: "small",
     summary:
       "味気ない入院生活もレゴの世界なら楽しくなるかな？と思って作りました。5年ぶりに公開した復帰作です。",
-    card: {
-      src: new URL("../assets/optimized/hospital-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/hospital-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "hospital-card" },
     detail: false,
   },
   {
@@ -179,10 +165,7 @@ export const works = [
     group: "small",
     summary:
       "どこにでもありそうな何気ない風景です。見る人によって想像する時間帯が変わりそうです。",
-    card: {
-      src: new URL("../assets/optimized/overpass-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/overpass-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "overpass-card" },
     detail: false,
   },
   {
@@ -197,10 +180,7 @@ export const works = [
     group: "small",
     summary:
       "特にモデルはありませんが、関西人なので姫路城と大阪城を無意識に思い出していたかもしれません。活動休止中の作品なのでこれまで未公開でした。大学4年間で唯一の作品です。",
-    card: {
-      src: new URL("../assets/optimized/castle-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/castle-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "castle-card" },
     detail: false,
   },
   {
@@ -215,10 +195,7 @@ export const works = [
     group: "small",
     summary:
       "お花に囲まれたお庭でアフターヌーンティをしたい……　という思いで作りました。",
-    card: {
-      src: new URL("../assets/optimized/dreamhouse-card.jpg", import.meta.url).href,
-      src2x: new URL("../assets/optimized/dreamhouse-card@2x.jpg", import.meta.url).href,
-    },
+    card: { photo: "dreamhouse-card" },
     detail: false,
   },
 ];
@@ -263,7 +240,3 @@ export const smallWorksSizeRange = () => {
     .map((match) => Number(match[1]));
   return `${Math.min(...sizes)}〜${Math.max(...sizes)}cm`;
 };
-
-/** @param {WorkImage} image img の srcSet（1x・2x） */
-export const cardSrcSet = (image) =>
-  image.src2x ? `${image.src} 1x, ${image.src2x} 2x` : undefined;

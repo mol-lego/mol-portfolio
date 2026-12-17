@@ -1,7 +1,8 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { cardSrcSet, formatScale, worksInGroup } from '../works.js';
+import { formatScale, worksInGroup } from '../works.js';
+import { photoSrc, photoSrcSet } from '../photos.js';
 import { SectionHeading } from './SectionHeading';
 
 // 新しい順。展示会で最近の作品を見て来た人に、その作品から順に見せる（同じ年は works.js の並び）
@@ -25,9 +26,9 @@ export const LargeWorks = () => {
           >
             <Link to={`/work/${work.id}`} className="block aspect-[4/3] w-full overflow-hidden bg-stone-100 mb-4 relative">
               <img
-                src={work.card.src}
-                srcSet={cardSrcSet(work.card)}
-                sizes="(min-width: 768px) 50vw, 100vw"
+                src={photoSrc(work.card.photo)}
+                srcSet={photoSrcSet(work.card.photo)}
+                sizes="(min-width: 1400px) 616px, (min-width: 768px) calc(50vw - 96px), calc(100vw - 48px)"
                 alt={work.title}
                 className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
                 loading="lazy"
