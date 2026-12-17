@@ -27,7 +27,7 @@
 
 /**
  * @typedef {object} Work
- * @property {string} id        URL の番号（/work/01）
+ * @property {string} id        URL の番号（/work/01）。完成順。次の作品（郊外の家）は 09
  * @property {string} slug      作品を指す名前。renders.js のキーと同じ
  * @property {string} title     作品名
  * @property {string} titleEn   英題
@@ -73,7 +73,7 @@ export const works = [
       "世界有数の豪華客船「クイーンエリザベス号」を1/100スケールで再現した大型LEGO®︎作品。",
   },
   {
-    id: "02",
+    id: "08",
     slug: "venice",
     title: "ヴェネツィア",
     titleEn: "Venice",
@@ -125,7 +125,7 @@ export const works = [
       "京都・祇園の八坂神社 西楼門を52,000ピースのLEGO®︎ブロックで再現した大型作品。",
   },
   {
-    id: "04",
+    id: "02",
     slug: "hawaii",
     title: "ハワイ火山国立公園",
     titleEn: "Hawaii Volcanoes National Park", // 本人確認済み（2026-10-03）
@@ -186,7 +186,7 @@ export const works = [
     detail: false,
   },
   {
-    id: "07",
+    id: "04",
     slug: "castle",
     title: "小さなお城",
     titleEn: "Mini Castle",
@@ -204,7 +204,7 @@ export const works = [
     detail: false,
   },
   {
-    id: "08",
+    id: "07",
     slug: "house",
     title: "夢の家",
     titleEn: "Dream House",
