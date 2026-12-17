@@ -17,7 +17,7 @@ import about6 from '../../assets/optimized/about6-gallery.jpg';
 import about62x from '../../assets/optimized/about6-gallery@2x.jpg';
 import { useDocumentTitle } from '../useDocumentTitle';
 import { usePhotoLoaded } from '../usePhotoLoaded';
-import { formatPiecesInMan, getWork } from '../works.js';
+import { formatPiecesInMan, getWorkBySlug } from '../works.js';
 import { pageTitle } from "../titles.js";
 
 // 写真の列の数。幅 641px 以上は 2 列（前の ResponsiveMasonry の { 300: 1, 640: 2 } と同じ）。
@@ -37,8 +37,8 @@ const useGalleryColumns = () => {
 };
 
 
-const QE = getWork("01")!;
-const YASAKA = getWork("03")!;
+const QE = getWorkBySlug("qe");
+const YASAKA = getWorkBySlug("yasaka");
 
 // Aboutページ専用のフェードインコンポーネント
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (

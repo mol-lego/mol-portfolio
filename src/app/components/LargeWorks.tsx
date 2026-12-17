@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import { formatScale, worksInGroup } from '../works.js';
+import { formatScale, workPath, worksInGroup } from '../works.js';
 import { photoSrc, photoSrcSet } from '../photos.js';
 import { SectionHeading } from './SectionHeading';
 
@@ -24,7 +24,7 @@ export const LargeWorks = () => {
             transition={{ duration: 0.8, delay: (idx % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
             className="group cursor-pointer"
           >
-            <Link to={`/work/${work.id}`} className="block aspect-[4/3] w-full overflow-hidden bg-stone-100 mb-4 relative">
+            <Link to={workPath(work)} className="block aspect-[4/3] w-full overflow-hidden bg-stone-100 mb-4 relative">
               <img
                 src={photoSrc(work.card.photo)}
                 srcSet={photoSrcSet(work.card.photo)}
@@ -77,7 +77,7 @@ export const LargeWorks = () => {
                 </p>
 
                 <Link
-                  to={`/work/${work.id}`}
+                  to={workPath(work)}
                   className="mt-5 md:mt-6 inline-block w-fit font-['Noto_Serif_JP',_serif] text-xs md:text-sm text-stone-800 border-b border-stone-400 pb-1 hover:border-stone-900 transition-colors"
                 >
                   作品の詳細を見る

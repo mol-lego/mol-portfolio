@@ -27,8 +27,9 @@
 
 /**
  * @typedef {object} Work
- * @property {string} id        URL の番号（/work/01）
- * @property {string} slug      作品を指す名前。renders.js のキーと同じ
+ * @property {string} id        ページに出す番号（No. 01）。完成順。次の作品（郊外の家）は 09
+ * @property {string} slug      作品を指す名前。作品詳細の URL（/work/venice）と renders.js のキー
+ * @property {string} [oldId]   2026-12 まで URL に使っていた番号（/work/02）。古いリンクを今の URL へ移すためだけに使う
  * @property {string} title     作品名
  * @property {string} titleEn   英題
  * @property {number} year      完成年
@@ -49,6 +50,7 @@ export const works = [
   {
     id: "01",
     slug: "qe",
+    oldId: "01",
     title: "クイーンエリザベス号",
     titleEn: "MS Queen Elizabeth",
     year: 2019,
@@ -70,8 +72,9 @@ export const works = [
       "世界有数の豪華客船「クイーンエリザベス号」を1/100スケールで再現した大型LEGO®︎作品。",
   },
   {
-    id: "02",
+    id: "08",
     slug: "venice",
+    oldId: "02",
     title: "ヴェネツィア",
     titleEn: "Venice",
     year: 2025,
@@ -95,6 +98,7 @@ export const works = [
   {
     id: "03",
     slug: "yasaka",
+    oldId: "03",
     title: "八坂神社 西楼門",
     titleEn: "Yasaka Shrine West Gate", // 本人確認済み（2026-10-03）
     year: 2020,
@@ -117,8 +121,9 @@ export const works = [
       "京都・祇園の八坂神社 西楼門を52,000ピースのLEGO®︎ブロックで再現した大型作品。",
   },
   {
-    id: "04",
+    id: "02",
     slug: "hawaii",
+    oldId: "04",
     title: "ハワイ火山国立公園",
     titleEn: "Hawaii Volcanoes National Park", // 本人確認済み（2026-10-03）
     year: 2020, // 本人確認済み（2026-10-03）
@@ -169,7 +174,7 @@ export const works = [
     detail: false,
   },
   {
-    id: "07",
+    id: "04",
     slug: "castle",
     title: "小さなお城",
     titleEn: "Mini Castle",
@@ -184,7 +189,7 @@ export const works = [
     detail: false,
   },
   {
-    id: "08",
+    id: "07",
     slug: "house",
     title: "夢の家",
     titleEn: "Dream House",
@@ -200,8 +205,15 @@ export const works = [
   },
 ];
 
-/** @param {string | undefined} id */
-export const getWork = (id) => works.find((work) => work.id === id);
+/** @param {string | undefined} slug */
+export const getWork = (slug) => works.find((work) => work.slug === slug);
+
+/** @param {string | undefined} oldId 2026-12 までの URL の番号（例 "02"） */
+export const getWorkByOldId = (oldId) =>
+  oldId ? works.find((work) => work.oldId === oldId) : undefined;
+
+/** @param {Work} work 作品詳細の URL。例: "/work/venice" */
+export const workPath = (work) => `/work/${work.slug}`;
 
 /** @param {string} slug */
 export const getWorkBySlug = (slug) => {

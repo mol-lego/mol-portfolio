@@ -3,10 +3,10 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { photoSrc, photoSrcSet } from "../photos.js";
 import { HERO_ALT, HERO_PHOTO, HERO_SIZES } from "../hero.js";
 import { usePhotoLoaded } from "../usePhotoLoaded";
-import { getWork } from "../works.js";
+import { getWorkBySlug } from "../works.js";
 
 // 冒頭の写真の作品
-const HERO_WORK = getWork("01")!;
+const HERO_WORK = getWorkBySlug("qe");
 
 export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);

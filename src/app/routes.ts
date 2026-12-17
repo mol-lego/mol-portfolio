@@ -43,7 +43,7 @@ export const routes: RouteObject[] = [
     ),
     children: [
       { index: true, Component: Home },
-      { path: "work/:id", lazy: loadWorkDetail },
+      { path: "work/:slug", lazy: loadWorkDetail },
       { path: "about", lazy: loadAbout },
       { path: "process", lazy: loadProcess },
       { path: "*", Component: NotFoundPage },
@@ -55,7 +55,7 @@ export const routes: RouteObject[] = [
     errorElement: createElement(RouteErrorPage),
   },
   {
-    path: "/ar-experience/:id",
+    path: "/ar-experience/:slug",
     lazy: loadArExperience,
     errorElement: createElement(RouteErrorPage),
   },

@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { detailWorks, formatScale } from "../src/app/works.js";
+import { detailWorks, formatScale, workPath } from "../src/app/works.js";
 import { AR_VIEWER_NAME, HOME_TITLE, SITE_NAME, pageTitle, workTitle } from "../src/app/titles.js";
 
 const rootDir = resolve(".");
@@ -102,12 +102,14 @@ const works = detailWorks.map((work) => {
     throw new Error(`works.js の ${work.slug} に main と ogDescription がありません`);
   }
   return {
-    id: work.id,
+    slug: work.slug,
+    oldId: work.oldId,
+    path: `${workPath(work)}/`,
     title: workTitle(work),
     imageAlt: work.title,
     description: work.ogDescription,
     ogImageSource: fileURLToPath(work.main.src),
-    ogImagePath: `/og/work-${work.id}.jpg`,
+    ogImagePath: `/og/work-${work.slug}.jpg`,
     width: work.main.width,
     height: work.main.height,
     imageType: "image/jpeg",
@@ -121,8 +123,8 @@ const works = detailWorks.map((work) => {
       artMedium: "LEGO® ブロック",
       dateCreated: String(work.year),
       size: formatScale(work),
-      image: `${siteUrl}/og/work-${work.id}.jpg`,
-      url: `${siteUrl}/work/${work.id}/`,
+      image: `${siteUrl}/og/work-${work.slug}.jpg`,
+      url: `${siteUrl}${workPath(work)}/`,
       isPartOf: { "@id": `${siteUrl}/#website` },
     },
   };
@@ -275,19 +277,31 @@ const main = async () => {
   for (const work of works) {
     cpSync(resolve(rootDir, work.ogImageSource), resolve(distDir, work.ogImagePath.slice(1)));
 
-    const page = { ...work, path: `/work/${work.id}/` };
-    const pageDir = resolve(distDir, "work", work.id);
-    mkdirSync(pageDir, { recursive: true });
-
+    const page = { ...work };
     const pageHtml = await withBody(buildPageHtml(template, page), page.path);
+    const pageDir = resolve(distDir, page.path.slice(1));
+    mkdirSync(pageDir, { recursive: true });
     writeFileSync(resolve(pageDir, "index.html"), pageHtml);
+
+    // 2026-12 までの URL（/work/02/）。同じ OGP と canonical（今の URL）を持ち、開くとアプリが今の URL へ移す。
+    // 本文は書き出さない（アプリは書き出した道筋と違うので作り直す）。JS を動かさない検索エンジンや SNS も
+    // 今の URL へ移れるよう、すぐに移る meta refresh を置く（Google は恒久的な転送として扱う）
+    if (work.oldId) {
+      const oldDir = resolve(distDir, "work", work.oldId);
+      mkdirSync(oldDir, { recursive: true });
+      const refresh = `<meta http-equiv="refresh" content="0; url=${page.path}" />`;
+      writeFileSync(
+        resolve(oldDir, "index.html"),
+        replaceTag(buildPageHtml(template, page), /<\/head>/, `  ${refresh}\n  </head>`),
+      );
+    }
   }
 
   // トップは dist/index.html を書き換える（ほかのページの元にしたあとで）
   writeFileSync(distIndexPath, await withBody(buildPageHtml(template, home), home.path));
 
   // 検索エンジン向け。ページを足したら pages か works.js に足せば、ここにも載る
-  const urls = [home.path, ...pages.map((page) => page.path), ...works.map((work) => `/work/${work.id}/`)];
+  const urls = [home.path, ...pages.map((page) => page.path), ...works.map((work) => work.path)];
   writeFileSync(
     resolve(distDir, "sitemap.xml"),
     [

@@ -1,4 +1,4 @@
-import { getWork } from "./works.js";
+import { getWork, getWorkByOldId } from "./works.js";
 
 const basePath =
   import.meta.env.BASE_URL === "/"
@@ -9,14 +9,14 @@ const withBase = (path: string) => `${basePath}${path}`;
 
 export const getAppPath = (path: string) => withBase(path);
 
-// AR の静的ページのパスは works.js の ar
-export const getARStaticPath = (id: string) => {
-  const path = getWork(id)?.ar;
+// AR の静的ページのパスは works.js の ar。古い番号（/ar-experience/02）でも引ける
+export const getARStaticPath = (slug: string) => {
+  const path = (getWork(slug) ?? getWorkByOldId(slug))?.ar;
   return path ? withBase(path) : null;
 };
 
-export const getARStaticUrl = (id: string, backTarget?: string) => {
-  const path = getARStaticPath(id);
+export const getARStaticUrl = (slug: string, backTarget?: string) => {
+  const path = getARStaticPath(slug);
   if (!path) {
     return null;
   }
