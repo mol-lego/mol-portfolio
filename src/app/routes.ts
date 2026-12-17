@@ -1,5 +1,5 @@
 import { createElement } from "react";
-import { createBrowserRouter } from "react-router";
+import type { RouteObject } from "react-router";
 import { Layout } from "./Layout";
 import { Home } from "./pages/Home";
 import { NotFoundPage, RouteErrorPage } from "./pages/ErrorPage";
@@ -29,7 +29,10 @@ const loadArExperience = async () => {
   return { Component: module.ARExperience };
 };
 
-export const router = createBrowserRouter([
+// ブラウザ（src/main.tsx の createBrowserRouter）と、ビルドで HTML を書き出す側（src/entry-server.tsx）の両方が使う
+export const basename = import.meta.env.BASE_URL;
+
+export const routes: RouteObject[] = [
   {
     path: "/",
     Component: Layout,
@@ -56,6 +59,4 @@ export const router = createBrowserRouter([
     lazy: loadArExperience,
     errorElement: createElement(RouteErrorPage),
   },
-], {
-  basename: import.meta.env.BASE_URL,
-});
+];

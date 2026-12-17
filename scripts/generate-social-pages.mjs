@@ -1,6 +1,6 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import { detailWorks, formatScale } from "../src/app/works.js";
 import { AR_VIEWER_NAME, HOME_TITLE, SITE_NAME, pageTitle, workTitle } from "../src/app/titles.js";
 
@@ -242,7 +242,19 @@ const buildPageHtml = (template, page) => {
   return html;
 };
 
-const main = () => {
+// 各ページの本文を HTML に書き出す（src/entry-server.tsx を vite build --ssr で dist-ssr/ に書き出したもの）。
+// 検索エンジンや SNS が JS を動かさずに本文を読めるようにするため。ブラウザ（src/main.tsx）は
+// data-prerendered の道筋が今の道筋と同じときだけ、この HTML を引き継ぐ
+const { render } = await import(pathToFileURL(resolve(rootDir, "dist-ssr", "entry-server.js")).href);
+
+const withBody = async (html, path) =>
+  replaceTag(
+    html,
+    /<div id="root"><\/div>/,
+    `<div id="root" data-prerendered="${path}">${await render(path)}</div>`,
+  );
+
+const main = async () => {
   const template = readFileSync(distIndexPath, "utf8");
   const ogDir = resolve(distDir, "og");
 
@@ -256,7 +268,7 @@ const main = () => {
     const pageDir = resolve(distDir, page.path.slice(1));
     mkdirSync(pageDir, { recursive: true });
 
-    const pageHtml = buildPageHtml(template, page);
+    const pageHtml = await withBody(buildPageHtml(template, page), page.path);
     writeFileSync(resolve(pageDir, "index.html"), pageHtml);
   }
 
@@ -267,12 +279,12 @@ const main = () => {
     const pageDir = resolve(distDir, "work", work.id);
     mkdirSync(pageDir, { recursive: true });
 
-    const pageHtml = buildPageHtml(template, page);
+    const pageHtml = await withBody(buildPageHtml(template, page), page.path);
     writeFileSync(resolve(pageDir, "index.html"), pageHtml);
   }
 
   // トップは dist/index.html を書き換える（ほかのページの元にしたあとで）
-  writeFileSync(distIndexPath, buildPageHtml(template, home));
+  writeFileSync(distIndexPath, await withBody(buildPageHtml(template, home), home.path));
 
   // 検索エンジン向け。ページを足したら pages か works.js に足せば、ここにも載る
   const urls = [home.path, ...pages.map((page) => page.path), ...works.map((work) => `/work/${work.id}/`)];
@@ -292,4 +304,4 @@ const main = () => {
   );
 };
 
-main();
+await main();

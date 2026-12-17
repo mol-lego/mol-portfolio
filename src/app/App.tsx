@@ -1,7 +1,8 @@
 import React from 'react';
 import { RouterProvider } from 'react-router';
-import { router } from './routes';
 
-export default function App() {
+type Router = React.ComponentProps<typeof RouterProvider>['router'];
+
+export default function App({ router }: { router: Router }) {
   return <RouterProvider router={router} />;
 }

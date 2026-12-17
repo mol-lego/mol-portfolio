@@ -50,12 +50,45 @@ const preloadHero = (): Plugin => {
   };
 };
 
-export default defineConfig(({ command }) => ({
+/**
+ * ページを HTML に書き出すとき（src/entry-server.tsx）だけ、src/app/works.js の
+ * new URL("…", import.meta.url).href を画像の import に置き換える。Vite は new URL の形を
+ * ブラウザ向けの書き出しでしか公開用の URL にしないので、そのままだと file:// の場所が HTML に入る。
+ * import にすれば、ブラウザ向けと同じ /assets/<名前>-<ハッシュ>.jpg になる。
+ * works.js は Node（scripts/generate-social-pages.mjs）からも読むので、ファイル自体は new URL のまま残す。
+ */
+const ssrAssetUrls = (): Plugin => ({
+  name: "ssr-asset-urls",
+  enforce: "pre",
+  transform(code, id, options) {
+    if (!options?.ssr || !id.endsWith("/src/app/works.js")) return;
+    const imports: string[] = [];
+    const out = code.replace(
+      /new URL\(\s*(["'])([^"']+)\1\s*,\s*import\.meta\.url\s*\)\.href/g,
+      (_match, _quote, path) => {
+        const name = `__ssrAsset${imports.length}`;
+        imports.push(`import ${name} from ${JSON.stringify(path)};`);
+        return name;
+      },
+    );
+    return imports.length ? `${imports.join("\n")}\n${out}` : undefined;
+  },
+});
+
+export default defineConfig(({ command, isSsrBuild }) => ({
   base: command === "build"
     ? (process.env.VITE_BASE_PATH ?? defaultBasePath)
     : "/",
-  plugins: [react(), tailwindcss(), preloadHero()],
+  plugins: [react(), tailwindcss(), preloadHero(), ssrAssetUrls()],
   resolve: {
     alias: [],
+  },
+  build: {
+    // ページを HTML に書き出すための書き出し（src/entry-server.tsx）には public/ は要らない
+    copyPublicDir: !isSsrBuild,
+  },
+  ssr: {
+    // CommonJS の部品。Node にそのまま読ませると default が取れず、画面を組めない。書き出しに含めて読む
+    noExternal: ["react-slick", "react-responsive-masonry"],
   },
 }));

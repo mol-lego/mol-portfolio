@@ -1,7 +1,7 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Link } from 'react-router';
-import Masonry, { ResponsiveMasonry } from "react-responsive-masonry";
+import Masonry from "react-responsive-masonry";
 import profileImage from '../../assets/optimized/profile.jpg';
 import profileImage2x from '../../assets/optimized/profile@2x.jpg';
 import imgQE13 from '../../assets/optimized/msqe13-gallery.jpg';
@@ -19,6 +19,23 @@ import { useDocumentTitle } from '../useDocumentTitle';
 import { usePhotoLoaded } from '../usePhotoLoaded';
 import { formatPiecesInMan, getWork } from '../works.js';
 import { pageTitle } from "../titles.js";
+
+// 写真の列の数。幅 641px 以上は 2 列（前の ResponsiveMasonry の { 300: 1, 640: 2 } と同じ）。
+// 最初は 1 列で描き、画面に出てから幅で決める。ビルドで書き出す HTML（幅が分からない）と最初の描画をそろえ、
+// ブラウザで HTML を引き継ぐときに食い違わないようにするため
+const GALLERY_TWO_COLUMNS = "(min-width: 641px)";
+const useGalleryColumns = () => {
+  const [columns, setColumns] = useState(1);
+  useEffect(() => {
+    const query = window.matchMedia(GALLERY_TWO_COLUMNS);
+    const update = () => setColumns(query.matches ? 2 : 1);
+    update();
+    query.addEventListener("change", update);
+    return () => query.removeEventListener("change", update);
+  }, []);
+  return columns;
+};
+
 
 const QE = getWork("01")!;
 const YASAKA = getWork("03")!;
@@ -38,6 +55,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 
 export const About = () => {
   useDocumentTitle(pageTitle("プロフィール"));
+  const galleryColumns = useGalleryColumns();
   const profileSizes = "(min-width: 1024px) 420px, (min-width: 640px) 160px, 128px";
   // 本文はすぐに描き、写真は読み込みが終わってからフェードインする
   const { loaded: isProfileLoaded, photoProps } = usePhotoLoaded();
@@ -176,8 +194,9 @@ export const About = () => {
                 </h2>
               </FadeIn>
               <FadeIn delay={0.1}>
-                <ResponsiveMasonry columnsCountBreakPoints={{ 300: 1, 640: 2 }}>
-                  <Masonry gutter="1.5rem">
+                <div>
+                  {/* 間は 10px。前の ResponsiveMasonry は自分の既定の 10px で gutter を上書きしていたので、その見た目に合わせる */}
+                  <Masonry columnsCount={galleryColumns} gutter="10px">
                     {[
                       { src: imgQE13, src2x: imgQE132x, alt: "組み立ての様子"},
                       { src: about2, src2x: about2, alt: "アトリエ" },
@@ -199,7 +218,7 @@ export const About = () => {
                       </figure>
                     ))}
                   </Masonry>
-                </ResponsiveMasonry>
+                </div>
               </FadeIn>
             </section>
 

@@ -22,3 +22,6 @@ pnpm-debug.log*
 Thumbs.db
 .idea/
 .vscode/
+
+# ページを HTML に書き出すための一時の書き出し（src/entry-server.tsx）
+dist-ssr/
