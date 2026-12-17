@@ -17,8 +17,11 @@ export const HOME_TITLE = "mol｜レゴ®作品集";
 /** @param {string} name 例 "プロフィール" */
 export const pageTitle = (name) => `${name}｜${SITE_NAME}`;
 
-/** @param {{ title: string }} work */
-export const workTitle = (work) => `${work.title}｜${SITE_NAME} のレゴ®作品`;
+/**
+ * 作品名の後ろにサイト名として「mol レゴ®作品集」を置く（「mol のレゴ®作品」は説明書きのようで野暮ったい、と本人。2026-12-18）
+ * @param {{ title: string }} work
+ */
+export const workTitle = (work) => `${work.title}｜${SITE_NAME} レゴ®作品集`;
 
 /** AR ビューア（作品を選んで AR で見るページ）の名前 */
 export const AR_VIEWER_NAME = "AR で作品を実物大で見る";
