@@ -2,7 +2,7 @@ import React, { useState, useEffect, useId, useLayoutEffect, useRef } from 'reac
 import { motion, useScroll, useMotionValueEvent } from 'motion/react';
 
 import { Link, useLocation } from 'react-router';
-import { detailWorks } from '../works.js';
+import { detailWorks, workPath } from '../works.js';
 
 export const Header = () => {
   const { scrollY } = useScroll();
@@ -145,7 +145,7 @@ export const Header = () => {
                 {detailWorks.map(work => (
                   <li key={work.id}>
                     <Link 
-                      to={`/work/${work.id}`} 
+                      to={workPath(work)} 
                       onClick={closeWorks}
                       className="block px-4 py-2.5 text-[10px] md:text-xs font-['Noto_Serif_JP',_serif] text-gray-900 opacity-70 hover:opacity-100 transition-opacity whitespace-nowrap"
                     >

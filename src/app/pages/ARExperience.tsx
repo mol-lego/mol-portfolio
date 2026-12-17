@@ -4,11 +4,11 @@ import { useDocumentTitle } from "../useDocumentTitle";
 import { getARStaticUrl, getAppPath } from "../arPaths";
 
 export const ARExperience = () => {
-  const { id = "" } = useParams();
+  const { slug = "" } = useParams();
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const backTarget = searchParams.get("back") || getAppPath("/ar-viewer");
-  const staticUrl = getARStaticUrl(id, backTarget);
+  const staticUrl = getARStaticUrl(slug, backTarget);
 
   useDocumentTitle("mol - AR");
 

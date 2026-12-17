@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { useParams, Link } from "react-router";
+import { useParams, Link, Navigate } from "react-router";
 import { motion } from "motion/react";
 import Slider from "react-slick";
 import {
@@ -17,7 +17,7 @@ import { getARStaticUrl, getAppPath } from "../arPaths";
 import { usePhotoLoaded } from "../usePhotoLoaded";
 import { useIsMobile } from "../useIsMobile";
 import { usePrefersReducedMotion } from "../reducedMotion";
-import { detailWorks, formatCount, getWork, type Work } from "../works.js";
+import { detailWorks, formatCount, getWork, getWorkByOldId, workPath, type Work } from "../works.js";
 
 import imgQE2 from "../../assets/optimized/workdetail/msqe2.jpg";
 import imgQE3 from "../../assets/optimized/workdetail/msqe3.jpg";
@@ -686,8 +686,8 @@ const FadeIn = ({
 );
 
 /** works.js の作品と、作品詳細の中身を合わせる。作品詳細のない作品は null */
-const getWorkDetail = (id: string | undefined) => {
-  const base = getWork(id);
+const getWorkDetail = (slug: string | undefined) => {
+  const base = getWork(slug);
   const content = base?.detail ? WORK_DETAILS[base.slug] : undefined;
   const category = base && CATEGORY[base.group];
   if (!base || !base.main || !content || !category) return null;
@@ -707,9 +707,16 @@ const getWorkDetail = (id: string | undefined) => {
   };
 };
 
+/** 2026-12 までの URL（/work/02）で来たら、今の URL（/work/venice）へ移す */
 export const WorkDetail = () => {
-  const { id } = useParams();
-  const work = getWorkDetail(id);
+  const { slug } = useParams();
+  const oldWork = getWork(slug) ? undefined : getWorkByOldId(slug);
+  if (oldWork) return <Navigate to={workPath(oldWork)} replace />;
+  return <WorkDetailPage key={slug} slug={slug} />;
+};
+
+const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
+  const work = getWorkDetail(slug);
   const reduceMotion = usePrefersReducedMotion();
   useDocumentTitle(work ? `mol - ${work.title}` : "mol - 作品");
   // 本文はすぐに描き、主画像は読み込みが終わってからフェードインする
@@ -729,7 +736,7 @@ export const WorkDetail = () => {
 
   useEffect(() => {
     window.scrollTo(0, 0);
-  }, [id]);
+  }, [slug]);
 
   useEffect(() => {
     if (!expandedImage) return;
@@ -796,7 +803,7 @@ export const WorkDetail = () => {
   };
 
   const currentIndex = detailWorks.findIndex(
-    (w) => w.id === work.id,
+    (w) => w.slug === work.slug,
   );
   const prevWork =
     currentIndex > 0 ? detailWorks[currentIndex - 1] : null;
@@ -805,8 +812,8 @@ export const WorkDetail = () => {
       ? detailWorks[currentIndex + 1]
       : null;
   const arExperiencePath =
-    getARStaticUrl(work.id, getAppPath(`/work/${work.id}`)) ??
-    `/ar-experience/${work.id}?back=${encodeURIComponent(getAppPath(`/work/${work.id}`))}`;
+    getARStaticUrl(work.slug, getAppPath(workPath(work))) ??
+    `/ar-experience/${work.slug}?back=${encodeURIComponent(getAppPath(workPath(work)))}`;
 
   return (
     <main className="w-full bg-white pb-32">
@@ -1376,7 +1383,7 @@ export const WorkDetail = () => {
           {/* 前の作品へ */}
           {prevWork ? (
             <Link
-              to={`/work/${prevWork.id}`}
+              to={workPath(prevWork)}
               className="col-span-1 border-r border-stone-200 p-6 md:p-12 hover:bg-stone-50 transition-colors group flex flex-col justify-center"
             >
               <div className="flex items-center gap-2 mb-4">
@@ -1415,7 +1422,7 @@ export const WorkDetail = () => {
           {/* 次の作品へ */}
           {nextWork ? (
             <Link
-              to={`/work/${nextWork.id}`}
+              to={workPath(nextWork)}
               className="col-span-1 p-6 md:p-12 hover:bg-stone-50 transition-colors group flex flex-col items-end justify-center text-right"
             >
               <div className="flex items-center gap-2 mb-4">

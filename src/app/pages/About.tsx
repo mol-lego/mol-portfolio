@@ -17,10 +17,10 @@ import about6 from '../../assets/optimized/about6-gallery.jpg';
 import about62x from '../../assets/optimized/about6-gallery@2x.jpg';
 import { useDocumentTitle } from '../useDocumentTitle';
 import { usePhotoLoaded } from '../usePhotoLoaded';
-import { formatPiecesInMan, getWork } from '../works.js';
+import { formatPiecesInMan, getWorkBySlug } from '../works.js';
 
-const QE = getWork("01")!;
-const YASAKA = getWork("03")!;
+const QE = getWorkBySlug("qe");
+const YASAKA = getWorkBySlug("yasaka");
 
 // Aboutページ専用のフェードインコンポーネント
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (

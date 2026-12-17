@@ -82,14 +82,14 @@ export const ARViewer = () => {
     }
   };
 
-  const openAR = (id: string) => {
-    const staticUrl = getARStaticUrl(id, getAppPath("/ar-viewer"));
+  const openAR = (slug: string) => {
+    const staticUrl = getARStaticUrl(slug, getAppPath("/ar-viewer"));
     if (staticUrl) {
       window.location.href = staticUrl;
       return;
     }
 
-    navigate(`/ar-experience/${id}?back=${encodeURIComponent(getAppPath("/ar-viewer"))}`);
+    navigate(`/ar-experience/${slug}?back=${encodeURIComponent(getAppPath("/ar-viewer"))}`);
   };
 
   return (
@@ -119,7 +119,7 @@ export const ARViewer = () => {
                   animate={{ opacity: 1, scale: 1 }}
                   transition={{ duration: 0.5 }}
                   className="relative w-full h-[55vh] md:h-[65vh] rounded-2xl overflow-hidden cursor-pointer group"
-                  onClick={() => openAR(work.id)}
+                  onClick={() => openAR(work.slug)}
                 >
                   <img
                     src={work.image}

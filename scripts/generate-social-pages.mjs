@@ -1,7 +1,7 @@
 import { cpSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { detailWorks } from "../src/app/works.js";
+import { detailWorks, workPath } from "../src/app/works.js";
 
 const rootDir = resolve(".");
 const distDir = resolve(rootDir, "dist");
@@ -46,11 +46,13 @@ const works = detailWorks.map((work) => {
     throw new Error(`works.js の ${work.slug} に main と ogDescription がありません`);
   }
   return {
-    id: work.id,
+    slug: work.slug,
+    oldId: work.oldId,
+    path: `${workPath(work)}/`,
     title: work.title,
     description: work.ogDescription,
     ogImageSource: fileURLToPath(work.main.src),
-    ogImagePath: `/og/work-${work.id}.jpg`,
+    ogImagePath: `/og/work-${work.slug}.jpg`,
     width: work.main.width,
     height: work.main.height,
     imageType: "image/jpeg",
@@ -186,15 +188,18 @@ const main = () => {
 
     const page = {
       ...work,
-      path: `/work/${work.id}/`,
       title: `mol - ${work.title}`,
       imageAlt: work.title,
     };
-    const pageDir = resolve(distDir, "work", work.id);
-    mkdirSync(pageDir, { recursive: true });
-
     const pageHtml = buildPageHtml(template, page);
-    writeFileSync(resolve(pageDir, "index.html"), pageHtml);
+
+    // 今の URL（/work/venice/）と、2026-12 までの URL（/work/02/）。
+    // 古い URL のページも同じ OGP と canonical（今の URL）を持ち、開くとアプリが今の URL へ移す
+    for (const dirName of [work.slug, work.oldId].filter(Boolean)) {
+      const pageDir = resolve(distDir, "work", dirName);
+      mkdirSync(pageDir, { recursive: true });
+      writeFileSync(resolve(pageDir, "index.html"), pageHtml);
+    }
   }
 };
 
