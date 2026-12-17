@@ -12,6 +12,7 @@ import imgVenice1 from "../../assets/optimized/workdetail/venice1.jpg";
 import imgVenice12 from "../../assets/optimized/process/venice12.jpg";
 import imgQE4 from "../../assets/optimized/workdetail/msqe4.jpg";
 import { useDocumentTitle } from "../useDocumentTitle";
+import { pageTitle } from "../titles.js";
 
 const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: number }) => (
   <motion.div
@@ -26,7 +27,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 );
 
 export const Process = () => {
-  useDocumentTitle("mol - 制作プロセス");
+  useDocumentTitle(pageTitle("制作プロセス"));
 
   const steps = [
     {

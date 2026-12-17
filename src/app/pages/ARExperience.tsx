@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router";
 import { useDocumentTitle } from "../useDocumentTitle";
 import { getARStaticUrl, getAppPath } from "../arPaths";
+import { pageTitle } from "../titles.js";
 
 export const ARExperience = () => {
   const { id = "" } = useParams();
@@ -10,7 +11,7 @@ export const ARExperience = () => {
   const backTarget = searchParams.get("back") || getAppPath("/ar-viewer");
   const staticUrl = getARStaticUrl(id, backTarget);
 
-  useDocumentTitle("mol - AR");
+  useDocumentTitle(pageTitle("AR"));
 
   useEffect(() => {
     if (staticUrl) {

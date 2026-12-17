@@ -18,6 +18,7 @@ import about62x from '../../assets/optimized/about6-gallery@2x.jpg';
 import { useDocumentTitle } from '../useDocumentTitle';
 import { usePhotoLoaded } from '../usePhotoLoaded';
 import { formatPiecesInMan, getWork } from '../works.js';
+import { pageTitle } from "../titles.js";
 
 const QE = getWork("01")!;
 const YASAKA = getWork("03")!;
@@ -36,7 +37,7 @@ const FadeIn = ({ children, delay = 0 }: { children: React.ReactNode; delay?: nu
 );
 
 export const About = () => {
-  useDocumentTitle("mol - プロフィール");
+  useDocumentTitle(pageTitle("プロフィール"));
   const profileSizes = "(min-width: 1024px) 420px, (min-width: 640px) 160px, 128px";
   // 本文はすぐに描き、写真は読み込みが終わってからフェードインする
   const { loaded: isProfileLoaded, photoProps } = usePhotoLoaded();
@@ -71,7 +72,7 @@ export const About = () => {
                   src={profileImage}
                   srcSet={`${profileImage} 1x, ${profileImage2x} 2x`}
                   sizes={profileSizes}
-                  alt="mol portrait"
+                  alt="mol のプロフィール写真"
                   className="w-full h-full object-cover"
                   loading="eager"
                   decoding="async"

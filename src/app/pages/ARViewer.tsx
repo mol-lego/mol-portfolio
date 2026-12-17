@@ -17,6 +17,7 @@ import imgYasaka from "../../assets/optimized/workdetail/yasaka1.jpg";
 import imgHawaii from "../../assets/optimized/hawaii1-card.jpg";
 import imgHawaii2x from "../../assets/optimized/hawaii1-card@2x.jpg";
 import { arWorks } from "../works.js";
+import { AR_VIEWER_NAME, pageTitle } from "../titles.js";
 
 // AR ビューアの写真（slug ごと）
 const AR_IMAGES: Record<string, { image: string; image2x: string }> = {
@@ -31,7 +32,7 @@ const AR_WORKS = arWorks.map((work) => ({ ...work, ...AR_IMAGES[work.slug] }));
 
 export const ARViewer = () => {
   const navigate = useNavigate();
-  useDocumentTitle("mol - モデル選択");
+  useDocumentTitle(pageTitle(AR_VIEWER_NAME));
 
   const settings = {
     dots: true,

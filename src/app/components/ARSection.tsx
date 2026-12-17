@@ -37,7 +37,7 @@ export const ARSection = () => {
             src={photoSrc("ar")}
             srcSet={photoSrcSet("ar")}
             sizes="(min-width: 1400px) 652px, (min-width: 768px) calc(50vw - 48px), calc(100vw - 48px)"
-            alt="AR Viewer - MS Queen Elizabeth"
+            alt="AR ビューアで見たクイーンエリザベス号"
             className="w-full h-auto block transition-transform duration-[3s] group-hover:scale-105"
             loading="lazy"
           />

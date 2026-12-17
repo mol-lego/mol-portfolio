@@ -1,7 +1,7 @@
 import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { photoSrc, photoSrcSet } from "../photos.js";
-import { HERO_PHOTO, HERO_SIZES } from "../hero.js";
+import { HERO_ALT, HERO_PHOTO, HERO_SIZES } from "../hero.js";
 import { usePhotoLoaded } from "../usePhotoLoaded";
 import { getWork } from "../works.js";
 
@@ -62,7 +62,7 @@ export const Hero = () => {
                 sizes={HERO_SIZES}
                 width={1400}
                 height={933}
-              alt="MS Queen Elizabeth - Exhibition"
+              alt={HERO_ALT}
               className="w-full h-auto block"
               loading="eager"
               decoding="async"
@@ -112,7 +112,7 @@ export const Hero = () => {
                 src={photoSrc(HERO_PHOTO)}
                 srcSet={photoSrcSet(HERO_PHOTO)}
                 sizes={HERO_SIZES}
-                alt="MS Queen Elizabeth - Exhibition"
+                alt={HERO_ALT}
                 className="w-full h-full object-cover object-[center_40%] transition-transform duration-[2s] ease-out group-hover:scale-105"
                 loading="eager"
                 decoding="async"

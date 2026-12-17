@@ -81,6 +81,7 @@ import imgARCardYasaka from "../../assets/optimized/yasaka-ar-card.png";
 import imgARCardYasaka2x from "../../assets/optimized/yasaka-ar-card@2x.png";
 import imgARCardHawaii from "../../assets/optimized/hawaii-ar-card.png";
 import imgARCardHawaii2x from "../../assets/optimized/hawaii-ar-card@2x.png";
+import { pageTitle, workTitle } from "../titles.js";
 
 const ARIcon = () => (
   <svg
@@ -711,7 +712,7 @@ export const WorkDetail = () => {
   const { id } = useParams();
   const work = getWorkDetail(id);
   const reduceMotion = usePrefersReducedMotion();
-  useDocumentTitle(work ? `mol - ${work.title}` : "mol - 作品");
+  useDocumentTitle(work ? workTitle(work) : pageTitle("作品"));
   // 本文はすぐに描き、主画像は読み込みが終わってからフェードインする
   const { loaded: isMainVisualLoaded, photoProps: mainVisualProps } = usePhotoLoaded();
   const [expandedImage, setExpandedImage] = useState<{

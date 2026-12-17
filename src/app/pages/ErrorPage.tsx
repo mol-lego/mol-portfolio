@@ -2,6 +2,7 @@ import React from "react";
 import { Link, isRouteErrorResponse, useRouteError } from "react-router";
 import { motion } from "motion/react";
 import { useDocumentTitle } from "../useDocumentTitle";
+import { pageTitle } from "../titles.js";
 
 type ErrorStateProps = {
   code: string;
@@ -10,7 +11,7 @@ type ErrorStateProps = {
 };
 
 const ErrorState = ({ code, title, message }: ErrorStateProps) => {
-  useDocumentTitle(`mol - ${code}`);
+  useDocumentTitle(pageTitle(String(code)));
 
   return (
     <main className="w-full bg-white pb-32 pt-24 md:pt-32">
