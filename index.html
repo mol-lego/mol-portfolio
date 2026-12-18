@@ -12,12 +12,13 @@
       <link rel="shortcut icon" href="/favicon.ico" />
       <link rel="icon" type="image/png" sizes="256x256" href="/favicon.png" />
       <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-      <!-- フォントは CSS の @import ではなくここで読む。@import だと、JS と CSS を読み終えてから読み始める -->
+      <!-- フォントは CSS の @import ではなくここで読む。@import だと、JS と CSS を読み終えてから読み始める。
+           太さは使っているもの（300・400・500）だけにする。太さを足すと、この CSS が 3 割ほど重くなる -->
       <link rel="preconnect" href="https://fonts.googleapis.com" />
       <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
       <link
         rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500;600&family=Inter:wght@300;400;500&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Inter:wght@300;400;500&display=swap"
       />
       <meta name="robots" content="index,follow" />
       <link rel="canonical" href="https://www.molbuild.com/" />
@@ -46,6 +47,98 @@
       <meta name="twitter:image:alt" content="mol portfolio hero image" />
       <title>mol｜レゴ®作品集</title>
       <script>
+        // 登場のアニメーション（src/styles/theme.css の .enter 系、src/app/components/Reveal.tsx）を始める合図を出す。
+        // JS の本体より先にここで出すので、書き出した HTML は本体の起動を待たずに登場する。
+        (() => {
+          const show = (el) => el.setAttribute("data-shown", "");
+
+          // 冒頭の写真（.enter-loaded のうち画面に出ているもの）がまだ出ていないか
+          const photoPending = () =>
+            [...document.querySelectorAll(".enter-loaded:not([data-loaded])")].some((el) => el.offsetParent);
+          // 冒頭の写真を待っている要素（data-enter-after-photo）。写真が出始めてから AFTER_PHOTO ミリ秒あけて登場させる。
+          // 写真が手元にある 2 回目の訪問では両方が同時に届くので、間をあけないと下の写真のほうが先に見える
+          const AFTER_PHOTO = 400;
+          let photoAt = null;
+          const waiting = new Set();
+          const release = () => {
+            photoAt ??= performance.now();
+            const wait = Math.max(0, photoAt + AFTER_PHOTO - performance.now());
+            const els = [...waiting];
+            waiting.clear();
+            setTimeout(() => els.forEach(show), wait);
+          };
+
+          // 写真（.enter-loaded の中の img）を読み終えたら data-loaded を付ける
+          // （読めなかったときも、説明の文字が出るように付ける）
+          for (const type of ["load", "error"]) {
+            document.addEventListener(
+              type,
+              (event) => {
+                if (!(event.target instanceof HTMLImageElement)) return;
+                const frame = event.target.closest(".enter-loaded");
+                if (!frame) return;
+                frame.setAttribute("data-loaded", "");
+                if (!photoPending()) release();
+              },
+              true,
+            );
+          }
+
+          // 画面に入った要素（.enter-inview）に data-shown を付ける。あとから足された要素（ページの移動）も見張る
+          const enter = (el) => {
+            if (!el.hasAttribute("data-enter-after-photo")) return show(el);
+            waiting.add(el);
+            if (photoPending()) {
+              // 写真がいつまでも届かないときは、待たずに出す
+              setTimeout(release, 4000);
+            } else {
+              // 写真はもう出ている。出始めてから間もなければ、残りの間だけ待つ（あとからスクロールで入る要素は待たない）
+              release();
+            }
+          };
+          const observers = new Map();
+          const observe = (el) => {
+            if (!("IntersectionObserver" in window)) return show(el);
+            const margin = el.getAttribute("data-enter-margin") || "0px";
+            if (!observers.has(margin)) {
+              observers.set(
+                margin,
+                new IntersectionObserver(
+                  (entries, observer) => {
+                    for (const entry of entries) {
+                      if (!entry.isIntersecting) continue;
+                      observer.unobserve(entry.target);
+                      enter(entry.target);
+                    }
+                  },
+                  { rootMargin: margin },
+                ),
+              );
+            }
+            observers.get(margin).observe(el);
+          };
+          const scan = (node) => {
+            if (node.nodeType !== 1) return;
+            if (node.matches(".enter-inview:not([data-shown])")) observe(node);
+            node.querySelectorAll(".enter-inview:not([data-shown])").forEach(observe);
+          };
+          new MutationObserver((records) => {
+            for (const record of records) record.addedNodes.forEach(scan);
+          }).observe(document.documentElement, { childList: true, subtree: true });
+        })();
+      </script>
+      <!-- JS を動かさない環境では、登場のアニメーション（src/styles/theme.css の .enter 系）を使わずに最初から見せる -->
+      <noscript>
+        <style>
+          .enter,
+          .enter-loaded,
+          .enter-inview {
+            animation: none !important;
+            opacity: 1 !important;
+          }
+        </style>
+      </noscript>
+      <script>
         (() => {
           const { location } = window;
           if (!location.search.startsWith("?/")) {
@@ -70,6 +163,30 @@
 
     <body>
       <div id="root"></div>
+      <script>
+        // 表示と同時に登場する文字（.enter）は、その文字のフォントが届いてから動かし始める（最長 1 秒待つ）。
+        // 待たないと、登場の途中でフォントが届いて字の形が入れ替わる。ここは #root の HTML を読んだあと、
+        // フォントの CSS を読み終えてから動く。html に data-enter-ready が付くと始まる（src/styles/theme.css）
+        (() => {
+          const loads = [];
+          if (document.fonts && document.fonts.load) {
+            for (const el of document.querySelectorAll(".enter")) {
+              const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+              for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+                if (!node.data.trim()) continue;
+                const cs = getComputedStyle(node.parentElement);
+                const font = [cs.fontStyle, cs.fontWeight, cs.fontSize, cs.fontFamily].join(" ");
+                loads.push(document.fonts.load(font, node.data));
+              }
+            }
+          }
+          const start = () => document.documentElement.setAttribute("data-enter-ready", "");
+          Promise.race([
+            Promise.allSettled(loads),
+            new Promise((done) => setTimeout(done, 1000)),
+          ]).then(start, start);
+        })();
+      </script>
       <script type="module" src="/src/main.tsx"></script>
     </body>
   </html>

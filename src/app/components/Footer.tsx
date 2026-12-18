@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { Reveal } from './Reveal';
 import { ArrowRight } from 'lucide-react';
 import { Link, useLocation, useNavigate } from 'react-router';
 
@@ -15,11 +15,8 @@ export const Footer = () => {
 
   return (
     <footer className="w-full bg-stone-50 py-20 md:py-24 px-6 md:px-12 mt-12 border-t border-stone-200 flex flex-col items-center justify-center relative overflow-hidden">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, ease: "easeOut" }}
+      <Reveal
+        ease="ease-out"
         // 幅の上限はほかの節（1400px から左右の余白 48px を引いた幅）と同じにして、左端をそろえる
         className="w-full max-w-[1304px] mx-auto flex flex-col md:flex-row justify-between items-stretch md:items-end gap-10 md:gap-16"
       >
@@ -56,7 +53,7 @@ export const Footer = () => {
             LEGO<sup>&reg;</sup> はレゴ・グループの商標です。本サイトはレゴ・グループの公式サイトではありません。
           </p>
         </div>
-      </motion.div>
+      </Reveal>
     </footer>
   );
 };

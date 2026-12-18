@@ -1,5 +1,5 @@
 import React from "react";
-import { motion } from "motion/react";
+import { Reveal } from "./Reveal";
 import { Link } from "react-router";
 import { photoSrc, photoSrcSet } from "../photos.js";
 
@@ -23,14 +23,10 @@ export const ARSection = () => {
           </Link>
         </div>
 
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1.2,
-            ease: [0.16, 1, 0.3, 1],
-          }}
+        <Reveal
+          y={0}
+          scale={0.95}
+          duration={1.2}
           className="w-full md:w-1/2 relative order-1 md:order-2 bg-stone-100 overflow-hidden group"
         >
           <img
@@ -43,7 +39,7 @@ export const ARSection = () => {
           />
 
           <div className="absolute inset-0 border border-stone-200 pointer-events-none" />
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

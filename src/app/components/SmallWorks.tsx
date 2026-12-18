@@ -1,8 +1,8 @@
 import React, { useEffect, useState } from 'react';
-import { motion } from 'motion/react';
 import { formatScale, smallWorksSizeRange, worksInGroup } from '../works.js';
 import { photoSrc, photoSrcSet } from '../photos.js';
 import { SectionHeading } from './SectionHeading';
+import { Reveal } from './Reveal';
 
 // 写真の縦横比と、格子の中の幅・ずらし（slug ごと）
 const LAYOUT: Record<string, { aspect: string; colSpan: string; offset?: string }> = {
@@ -47,12 +47,11 @@ export const SmallWorks = () => {
         {/* Editorially staggered grid */}
         <div className="grid grid-cols-1 md:grid-cols-9 gap-y-16 md:gap-x-12 lg:gap-x-24">
           {SMALL_WORKS.map((work, idx) => (
-            <motion.article 
+            <Reveal
+              as="article"
               key={work.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px" }}
-              transition={{ duration: 0.8, delay: (idx % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+              y={30}
+              delay={(idx % 2) * 0.1}
               className={`flex flex-col group ${work.colSpan} ${work.offset || ''}`}
             >
               <button
@@ -111,7 +110,7 @@ export const SmallWorks = () => {
                   </p>
                 </div>
               </div>
-            </motion.article>
+            </Reveal>
           ))}
         </div>
 

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useParams, Link, Navigate } from "react-router";
 import { motion } from "motion/react";
+import { Reveal, enterVars } from "../components/Reveal";
 import Slider from "react-slick";
 import {
   ArrowUp,
@@ -14,74 +15,12 @@ import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
 import { useDocumentTitle } from "../useDocumentTitle";
 import { getARStaticUrl, getAppPath } from "../arPaths";
-import { usePhotoLoaded } from "../usePhotoLoaded";
 import { useIsMobile } from "../useIsMobile";
 import { usePrefersReducedMotion } from "../reducedMotion";
 import { detailWorks, formatCount, getWork, getWorkByOldId, workPath, type Work } from "../works.js";
 
-import imgQE2 from "../../assets/optimized/workdetail/msqe2.jpg";
-import imgQE3 from "../../assets/optimized/workdetail/msqe3.jpg";
-import imgQE4 from "../../assets/optimized/workdetail/msqe4.jpg";
-import imgQE5 from "../../assets/optimized/workdetail/msqe5.jpg";
-import imgQE6 from "../../assets/optimized/workdetail/msqe6.jpg";
-import imgQE7 from "../../assets/optimized/workdetail/msqe7.jpg";
-import imgQE8 from "../../assets/optimized/workdetail/msqe8.jpg";
-import imgQE9 from "../../assets/optimized/workdetail/msqe9.jpg";
-import imgQE10 from "../../assets/optimized/workdetail/msqe10.jpg";
-import imgQE11 from "../../assets/optimized/workdetail/msqe11.jpg";
-import imgQE12 from "../../assets/optimized/workdetail/msqe12.jpg";
-import imgQE13 from "../../assets/optimized/workdetail/msqe13.jpg";
-import imgQE14 from "../../assets/optimized/workdetail/msqe14.jpg";
-import imgQE15 from "../../assets/optimized/workdetail/msqe15.jpg";
-import imgQE16 from "../../assets/optimized/workdetail/msqe16.jpg";
-import imgVenice2 from "../../assets/optimized/workdetail/venice2.jpg";
-import imgVenice3 from "../../assets/optimized/workdetail/venice3.jpg";
-import imgVenice4 from "../../assets/optimized/workdetail/venice4.jpg";
-import imgVenice5 from "../../assets/optimized/workdetail/venice5.jpg";
-import imgVenice6 from "../../assets/optimized/workdetail/venice6.jpg";
-import imgVenice7 from "../../assets/optimized/workdetail/venice7.jpg";
-import imgVenice8 from "../../assets/optimized/workdetail/venice8.jpg";
-import imgVenice9 from "../../assets/optimized/workdetail/venice9.jpg";
-import imgVenice10 from "../../assets/optimized/workdetail/venice10.jpg";
-import imgVenice11 from "../../assets/optimized/workdetail/venice11.jpg";
-import imgVenice13 from "../../assets/optimized/workdetail/venice13.jpg";
-import imgVenice14 from "../../assets/optimized/workdetail/venice14.jpg";
-import imgVenice15 from "../../assets/optimized/workdetail/venice15.jpg";
-import imgVenice16 from "../../assets/optimized/workdetail/venice16.jpg";
-import imgVeniceOriginal1 from "../../assets/optimized/workdetail/venice_original1.jpg";
-import imgVeniceOriginal2 from "../../assets/optimized/workdetail/venice_original2.jpg";
-import imgHawaii1 from "../../assets/optimized/workdetail/hawaii1.jpg";
-import imgHawaii3 from "../../assets/optimized/workdetail/hawaii3.jpg";
-import imgHawaii4 from "../../assets/optimized/workdetail/hawaii4.jpg";
-import imgHawaii5 from "../../assets/optimized/workdetail/hawaii5.jpg";
-import imgHawaii6 from "../../assets/optimized/workdetail/hawaii6.jpg";
-import imgHawaii7 from "../../assets/optimized/workdetail/hawaii7.jpg";
-import imgHawaii8 from "../../assets/optimized/workdetail/hawaii8.jpg";
-import imgHawaii9 from "../../assets/optimized/workdetail/hawaii9.jpg";
-import imgHawaii10 from "../../assets/optimized/workdetail/hawaii10.jpg";
-import imgHawaii11 from "../../assets/optimized/workdetail/hawaii11.jpg";
-import imgHawaii12 from "../../assets/optimized/workdetail/hawaii12.jpg";
-import imgYasaka2 from "../../assets/optimized/workdetail/yasaka2.jpg";
-import imgYasaka3 from "../../assets/optimized/workdetail/yasaka3.jpg";
-import imgYasaka4 from "../../assets/optimized/workdetail/yasaka4.jpg";
-import imgYasaka5 from "../../assets/optimized/workdetail/yasaka5.jpg";
-import imgYasaka6 from "../../assets/optimized/workdetail/yasaka6.jpg";
-import imgYasaka7 from "../../assets/optimized/workdetail/yasaka7.jpg";
-import imgYasaka8 from "../../assets/optimized/workdetail/yasaka8.jpg";
-import imgYasaka9 from "../../assets/optimized/workdetail/yasaka9.jpg";
-import imgYasaka10 from "../../assets/optimized/workdetail/yasaka10.jpg";
-import imgYasaka11 from "../../assets/optimized/workdetail/yasaka11.jpg";
-import imgYasaka12 from "../../assets/optimized/workdetail/yasaka12.jpg";
-import imgYasakaOriginal1 from "../../assets/optimized/workdetail/yasaka_original1.jpg";
-import imgARCardQE from "../../assets/optimized/msqe-ar-card.png";
-import imgARCardQE2x from "../../assets/optimized/msqe-ar-card@2x.png";
-import imgARCardVenice from "../../assets/optimized/venice-ar-card.png";
-import imgARCardVenice2x from "../../assets/optimized/venice-ar-card@2x.png";
-import imgARCardYasaka from "../../assets/optimized/yasaka-ar-card.png";
-import imgARCardYasaka2x from "../../assets/optimized/yasaka-ar-card@2x.png";
-import imgARCardHawaii from "../../assets/optimized/hawaii-ar-card.png";
-import imgARCardHawaii2x from "../../assets/optimized/hawaii-ar-card@2x.png";
 import { pageTitle, workTitle } from "../titles.js";
+import { workPhotoLargest, workPhotoSrc, workPhotoSrcSet } from "../workPhotos.js";
 
 const ARIcon = () => (
   <svg
@@ -99,7 +38,21 @@ const ARIcon = () => (
   </svg>
 );
 
-type Photo = { url: string; caption: string; span?: string };
+/** photo は src/assets/web/work/ の写真の名前（workPhotos.js） */
+type Photo = { photo: string; caption: string; span?: string };
+
+// 写真の表示幅（srcset から 1 枚を選ばせるための sizes）。ページの枠は最大 1400px、左右の余白はスマホ 24px・PC 48px
+// 主画像：枠いっぱい
+const MAIN_SIZES =
+  "(min-width: 1400px) 1304px, (min-width: 768px) calc(100vw - 96px), calc(100vw - 48px)";
+// 写真の節・スライダー・制作の裏側：PC は右の列（枠の 2/3）を 2 列に割った幅、スマホは枠いっぱい
+const GALLERY_SIZES =
+  "(min-width: 1400px) 395px, (min-width: 1024px) calc(33.4vw - 72px), (min-width: 768px) calc(50vw - 64px), calc(100vw - 48px)";
+// AR の案内の絵：PC は左の列（枠の 1/3）
+const AR_CARD_SIZES_DESKTOP = "(min-width: 1400px) 421px, calc(33.4vw - 46px)";
+const AR_CARD_SIZES_MOBILE = "(min-width: 768px) calc(100vw - 110px), calc(100vw - 62px)";
+// note の案内の写真
+const NOTE_SIZES = "(min-width: 768px) 380px, calc(100vw - 50px)";
 
 type Exhibition = { date: string; name: string; venue: string; remarks?: string };
 
@@ -109,8 +62,8 @@ type Exhibition = { date: string; name: string; venue: string; remarks?: string 
  */
 type WorkDetailContent = {
   prefix?: string;
-  arCardImage?: string;
-  arCardImage2x?: string;
+  /** AR の案内の絵。src/assets/web/work/ の写真の名前 */
+  arCardPhoto?: string;
   /** データの表で、寸法・ピース数・完成年のあとに並べる行 */
   extraStats: { label: string; value: string }[];
   overview: string[];
@@ -130,8 +83,7 @@ const CATEGORY: Partial<Record<Work["group"], { ja: string; en: string }>> = {
 const WORK_DETAILS: Record<string, WorkDetailContent> = {
   qe: {
     prefix: "豪華客船",
-    arCardImage: imgARCardQE,
-    arCardImage2x: imgARCardQE2x,
+    arCardPhoto: "msqe-ar-card",
     extraStats: [
       { label: "制作期間", value: "1年" },
       { label: "所要時間", value: "300時間" },
@@ -142,65 +94,65 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     gallery: [
       {
-        url: imgQE3,
+        photo: "msqe3",
         caption: "正面から",
         span: "md:col-span-2",
       },
       {
-        url: imgQE4,
+        photo: "msqe4",
         caption: "展示の様子",
         span: "md:col-span-1",
       },
     ],
     sliderGallery: [
       {
-        url: imgQE15,
+        photo: "msqe15",
         caption: "実際のクイーンエリザベス号",
       },
-      { url: imgQE5, 
+      { photo: "msqe5", 
         caption: "船尾から" 
       },
       {
-        url: imgQE6,
+        photo: "msqe6",
         caption: "にぎやかなデッキの様子",
       },
       {
-        url: imgQE7,
+        photo: "msqe7",
         caption: "灘校レゴ同好会の集合写真",
       },
       {
-        url: imgQE16,
+        photo: "msqe16",
         caption: "洋上を進む実船の全景",
       },
       {
-        url: imgQE8,
+        photo: "msqe8",
         caption: "ホテル ナビオス横浜のロビーにて",
       },
       {
-        url: imgQE9,
+        photo: "msqe9",
         caption: "兵庫津ミュージアムでの展示",
       },
     ],
     behindTheScenesGallery: [
       {
-        url: imgQE10,
+        photo: "msqe10",
         caption:
           "設計に使った方眼紙とトレーシングペーパー",
       },
       {
-        url: imgQE12,
+        photo: "msqe12",
         caption: "重量を支えつつ剪断変形に耐えるための隔壁",
       },
       { 
-        url: imgQE13, 
+        photo: "msqe13", 
         caption: "組み立ての様子" 
       },
       {
-        url: imgQE11,
+        photo: "msqe11",
         caption: "隔壁を入れる以前、イベント出展後に崩壊した船体",
       },
       {
-        url: imgQE14,
+        photo: "msqe14",
         caption: "運搬のために船体は3分割できるように設計",
       },
     ],
@@ -323,8 +275,7 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
   },
   venice: {
     prefix: "水の都",
-    arCardImage: imgARCardVenice,
-    arCardImage2x: imgARCardVenice2x,
+    arCardPhoto: "venice-ar-card",
     extraStats: [
       { label: "制作期間", value: "半年" },
       { label: "所要時間", value: "のべ1000時間" },
@@ -337,41 +288,41 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     gallery: [
       {
-        url: imgVenice2,
+        photo: "venice2",
         caption: "大運河でゴンドラに乗り込む",
         span: "md:col-span-2",
       },
       {
-        url: imgVenice3,
+        photo: "venice3",
         caption: "広場の市場でお買い物",
         span: "md:col-span-2",
       },
     ],
     sliderGallery: [
-      { url: imgVeniceOriginal1, 
+      { photo: "venice_original1", 
         caption: "リアルト橋から望むヴェネツィアの大運河" 
       },
       {
-        url: imgVenice4,
+        photo: "venice4",
         caption: "小運河をゴンドラでゆく",
       },
-      { url: imgVeniceOriginal2, 
+      { photo: "venice_original2", 
         caption: "ゴンドラから撮った小運河" 
       },
       {
-        url: imgVenice13,
+        photo: "venice13",
         caption: "駒場祭での展示の様子",
       },
       {
-        url: imgVenice5,
+        photo: "venice5",
         caption: "レストランでは海の幸たっぷりのイタリアンを",
       },
       {
-        url: imgVenice6,
+        photo: "venice6",
         caption: "どのレストランも美味しそう",
       },
       {
-        url: imgVenice14,
+        photo: "venice14",
         caption: "多くの来場者に囲まれた展示風景",
       },
     ],
@@ -392,27 +343,27 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     behindTheScenesGallery: [
       { 
-        url: imgVenice10, 
+        photo: "venice10", 
         caption: "100種類を超える窓・扉のデザイン" 
       },
       { 
-        url: imgVenice7, 
+        photo: "venice7", 
         caption: "Blenderで作成した3Dラフ" 
       },
       { 
-        url: imgVenice9, 
+        photo: "venice9", 
         caption: "実際に使用した地図" 
       },
       { 
-        url: imgVenice11, 
+        photo: "venice11", 
         caption: "完成した作品の俯瞰図。当初作成した地図とほぼ一致する。" 
       },
       {
-        url: imgVenice15,
+        photo: "venice15",
         caption: "ミニフィグや小物の配置はピンセットも使いながら細かく調整",
       },
       {
-        url: imgVenice16,
+        photo: "venice16",
         caption: "30時間かけた撮影の様子",
       },
     ],
@@ -440,8 +391,7 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
   },
   yasaka: {
-    arCardImage: imgARCardYasaka,
-    arCardImage2x: imgARCardYasaka2x,
+    arCardPhoto: "yasaka-ar-card",
     extraStats: [
       { label: "制作期間", value: "1年" },
       { label: "所要時間", value: "200時間" },
@@ -453,34 +403,34 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     gallery: [
       {
-        url: imgYasaka2,
+        photo: "yasaka2",
         caption: "正面から",
         span: "md:col-span-2",
       },
       {
-        url: imgYasaka4,
+        photo: "yasaka4",
         caption: "屋根と斗組を見上げる",
         span: "md:col-span-2",
       },
     ],
     sliderGallery: [
-      { url: imgYasakaOriginal1, 
+      { photo: "yasaka_original1", 
         caption: "四条通から見る八坂神社" 
       },
       {
-        url: imgYasaka5,
+        photo: "yasaka5",
         caption: "斗組",
       },
       {
-        url: imgYasaka3,
+        photo: "yasaka3",
         caption: "近鉄百貨店での個展",
       },
       {
-        url: imgYasaka6,
+        photo: "yasaka6",
         caption: "めざましテレビ",
       },
       {
-        url: imgYasaka12,
+        photo: "yasaka12",
         caption: "2021年、卒業後初めて叶った文化祭での展示",
       },
     ],
@@ -498,23 +448,23 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     behindTheScenesGallery: [
       {
-        url: imgYasaka7,
+        photo: "yasaka7",
         caption: "斗組の設計図"
       },
       {
-        url: imgYasaka8,
+        photo: "yasaka8",
         caption: "柱は全て横向きにプレートを積層して円柱に"
       },
       {
-        url: imgYasaka9,
+        photo: "yasaka9",
         caption: "設計途中の様子"
       },
       {
-        url: imgYasaka10,
+        photo: "yasaka10",
         caption: "組み立てに使ったパーツ（の一部）"
       },
       {
-        url: imgYasaka11,
+        photo: "yasaka11",
         caption: "運搬中に大破したことも（笑）"
       }
 
@@ -569,8 +519,7 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
   },
   hawaii: {
-    arCardImage: imgARCardHawaii,
-    arCardImage2x: imgARCardHawaii2x,
+    arCardPhoto: "hawaii-ar-card",
     extraStats: [
       { label: "所要時間", value: "140時間" },
     ],
@@ -580,31 +529,31 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     gallery: [
       {
-        url: imgHawaii3,
+        photo: "hawaii3",
         caption: "電飾を入れると本物の溶岩のようです。",
         span: "md:col-span-2",
       },
       {
-        url: imgHawaii4,
+        photo: "hawaii4",
         caption: "世界遺産展での展示の様子",
         span: "md:col-span-2",
       },
     ],
     sliderGallery: [
       {
-        url: imgHawaii5, 
+        photo: "hawaii5", 
         caption: "モデルにした火口。今も活動を続けています。" 
       },
       {
-        url: imgHawaii8,
+        photo: "hawaii8",
         caption: "正面から"
       },
       {
-        url: imgHawaii6,
+        photo: "hawaii6",
         caption: "火口付近の煮えたぎる溶岩",
       },
       {
-        url: imgHawaii7,
+        photo: "hawaii7",
         caption: "火口部分の設計図",
       },
     ],
@@ -617,15 +566,15 @@ const WORK_DETAILS: Record<string, WorkDetailContent> = {
     ],
     behindTheScenesGallery: [
       {
-        url: imgHawaii9,
+        photo: "hawaii9",
         caption: "組み立てのために層ごとに色分けした設計図",
       },
       {
-        url: imgHawaii10,
+        photo: "hawaii10",
         caption: "設計図",
       },
       {
-        url: imgHawaii12,
+        photo: "hawaii12",
         caption: "作品のために作った専用の等高線図",
       },
     ],
@@ -675,15 +624,14 @@ const FadeIn = ({
   duration?: number;
   viewportMargin?: string;
 }) => (
-  <motion.div
-    initial={{ opacity: 0, y: 20 }}
-    whileInView={{ opacity: 1, y: 0 }}
-    viewport={{ once: true, margin: viewportMargin }}
-    transition={{ duration, delay, ease: [0.16, 1, 0.3, 1] }}
+  <Reveal
+    delay={delay}
+    duration={duration}
+    margin={viewportMargin}
     className="w-full max-w-full overflow-hidden block"
   >
     {children}
-  </motion.div>
+  </Reveal>
 );
 
 /** works.js の作品と、作品詳細の中身を合わせる。作品詳細のない作品は null */
@@ -697,7 +645,7 @@ const getWorkDetail = (slug: string | undefined) => {
     ...content,
     category: category.ja,
     categoryEn: category.en,
-    mainVisual: base.main.src,
+    mainPhoto: base.main.photo,
     hasAR: Boolean(base.ar),
     stats: [
       { label: "サイズ", value: base.size },
@@ -720,10 +668,9 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
   const work = getWorkDetail(slug);
   const reduceMotion = usePrefersReducedMotion();
   useDocumentTitle(work ? workTitle(work) : pageTitle("作品"));
-  // 本文はすぐに描き、主画像は読み込みが終わってからフェードインする
-  const { loaded: isMainVisualLoaded, photoProps: mainVisualProps } = usePhotoLoaded();
+  // 拡大表示する写真（src/assets/web/work/ の写真の名前）
   const [expandedImage, setExpandedImage] = useState<{
-    src: string;
+    photo: string;
     alt: string;
     caption?: string;
   } | null>(null);
@@ -798,9 +745,9 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
     sliderRef.current?.slickPrev();
   };
 
-  const openExpandedImage = (src: string, alt: string, caption?: string) => {
+  const openExpandedImage = (photo: string, alt: string, caption?: string) => {
     if (typeof window !== "undefined" && window.innerWidth < 768) return;
-    setExpandedImage({ src, alt, caption });
+    setExpandedImage({ photo, alt, caption });
   };
 
   const currentIndex = detailWorks.findIndex(
@@ -833,11 +780,11 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
       <article className="w-full max-w-[1400px] mx-auto px-6 md:px-12 mt-16 md:mt-24">
         {/* ヘッダー・タイトル群 */}
         <header className="flex flex-col mb-12 md:mb-16 w-full">
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 1 }}
-            className="w-full"
+          {/* 題名はすぐに登場させ、主画像は読み込みが終わってからフェードインする（どちらも CSS で動き、
+              JS の起動を待たない。components/Reveal.tsx） */}
+          <div
+            className="enter w-full"
+            style={enterVars({ y: 0, duration: 1, ease: "ease-out" })}
           >
             {/* 2 & 3. 作品番号・カテゴリ */}
             <div className="flex flex-wrap items-baseline gap-4 mb-6 md:mb-8">
@@ -869,29 +816,25 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                 {work.year}
               </div>
             </div>
-          </motion.div>
+          </div>
         </header>
 
         {/* 6. メインビジュアル */}
-        <motion.figure
-          initial={{ opacity: 0, y: 30 }}
-          animate={isMainVisualLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 30 }}
-          transition={{
-            duration: 1.2,
-            delay: 0.2,
-            ease: [0.16, 1, 0.3, 1],
-          }}
-          className="w-full aspect-[3/2] md:aspect-[16/9] bg-stone-100 mb-16 md:mb-24 overflow-hidden"
+        <figure
+          className="enter-loaded w-full aspect-[3/2] md:aspect-[16/9] bg-stone-100 mb-16 md:mb-24 overflow-hidden"
+          style={enterVars({ y: 30, duration: 1.2, delay: 0.2 })}
         >
           <img
-            {...mainVisualProps}
-            src={work.mainVisual}
+            src={workPhotoSrc(work.mainPhoto)}
+            srcSet={workPhotoSrcSet(work.mainPhoto)}
+            sizes={MAIN_SIZES}
             alt={work.title}
             className="w-full h-full object-cover"
             loading="eager"
+            decoding="async"
             fetchPriority="high"
           />
-        </motion.figure>
+        </figure>
 
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-12 w-full">
   {/* 左側：データ列 */}
@@ -931,11 +874,13 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
               href={arExperiencePath}
               className="group block bg-stone-100/80 p-1.5 text-center shadow-[0_34px_85px_-52px_rgba(28,25,23,0.44)] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_42px_95px_-52px_rgba(28,25,23,0.56)]"
             >
-              {work.arCardImage ? (
+              {work.arCardPhoto ? (
                 <div className="relative aspect-[4/3] overflow-hidden border border-stone-200/80 bg-white">
                   <img
-                    src={work.arCardImage}
-                    srcSet={work.arCardImage2x ? `${work.arCardImage}, ${work.arCardImage2x} 2x` : undefined}
+                    src={workPhotoSrc(work.arCardPhoto)}
+                    srcSet={workPhotoSrcSet(work.arCardPhoto)}
+                    sizes={AR_CARD_SIZES_DESKTOP}
+                    decoding="async"
                     alt={`${work.title} の3Dモデル`}
                     className="block w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.035]"
                     loading="lazy"
@@ -971,7 +916,7 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                   <ARIcon />
                 </div>
               )}
-              {!work.arCardImage && (
+              {!work.arCardPhoto && (
                 <div className="border border-stone-200/80 bg-white px-8 py-8">
                   <div className="w-12 h-12 mx-auto mb-4 border border-stone-300 rounded-full flex items-center justify-center text-stone-500 group-hover:text-stone-800 group-hover:border-stone-500 transition-colors">
                     <ARIcon />
@@ -1017,11 +962,13 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                     href={arExperiencePath}
                     className="group block bg-stone-100/70 p-1.5 text-center shadow-[0_28px_72px_-50px_rgba(28,25,23,0.38)] transition-all duration-500 hover:shadow-[0_34px_80px_-48px_rgba(28,25,23,0.48)]"
                   >
-                    {work.arCardImage ? (
+                    {work.arCardPhoto ? (
                       <div className="relative aspect-[16/10] overflow-hidden border border-stone-200/80 bg-white">
                         <img
-                          src={work.arCardImage}
-                          srcSet={work.arCardImage2x ? `${work.arCardImage}, ${work.arCardImage2x} 2x` : undefined}
+                          src={workPhotoSrc(work.arCardPhoto)}
+                          srcSet={workPhotoSrcSet(work.arCardPhoto)}
+                          sizes={AR_CARD_SIZES_MOBILE}
+                          decoding="async"
                           alt={`${work.title} の3Dモデル`}
                           className="block w-full h-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                           loading="lazy"
@@ -1054,7 +1001,7 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                         <ARIcon />
                       </div>
                     )}
-                    {!work.arCardImage && (
+                    {!work.arCardPhoto && (
                       <div className="border border-stone-200/80 bg-white px-8 py-8">
                         <div className="w-12 h-12 mx-auto mb-4 border border-stone-300 rounded-full flex items-center justify-center text-stone-500 group-hover:text-stone-800 group-hover:border-stone-500 transition-colors">
                           <ARIcon />
@@ -1088,15 +1035,18 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                       >
                         <button
                           type="button"
-                          onClick={() => openExpandedImage(img.url, img.caption, img.caption)}
+                          onClick={() => openExpandedImage(img.photo, img.caption, img.caption)}
                           className="w-full bg-stone-100 aspect-[4/3] md:aspect-[3/2] overflow-hidden cursor-default md:cursor-zoom-in"
                           aria-label={`${img.caption} を拡大表示`}
                         >
                           <img
-                            src={img.url}
+                            src={workPhotoSrc(img.photo)}
+                            srcSet={workPhotoSrcSet(img.photo)}
+                            sizes={GALLERY_SIZES}
                             alt={img.caption}
                             className="w-full h-full object-cover transition-transform duration-500 md:hover:scale-[1.02]"
                             loading="lazy"
+                            decoding="async"
                           />
                         </button>
                         {img.caption && (
@@ -1141,19 +1091,22 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                           className="-mx-2 md:-mx-4 [&_.slick-list]:overflow-hidden [&_.slick-track]:flex"
                         >
                           {work.sliderGallery.map((img, i) => (
-                            <div key={`${img.url}-${i}`} className="px-2 md:px-4">
+                            <div key={`${img.photo}-${i}`} className="px-2 md:px-4">
                               <figure className="flex flex-col gap-3">
                                 <button
                                   type="button"
-                                  onClick={() => openExpandedImage(img.url, img.caption, img.caption)}
+                                  onClick={() => openExpandedImage(img.photo, img.caption, img.caption)}
                                   className="w-full bg-stone-100 aspect-[4/3] md:aspect-[3/2] overflow-hidden cursor-default md:cursor-zoom-in"
                                   aria-label={`${img.caption} を拡大表示`}
                                 >
                                   <img
-                                    src={img.url}
+                                    src={workPhotoSrc(img.photo)}
+                                    srcSet={workPhotoSrcSet(img.photo)}
+                                    sizes={GALLERY_SIZES}
                                     alt={img.caption}
                                     className="w-full h-full object-cover transition-transform duration-500 md:hover:scale-[1.02]"
                                     loading="lazy"
+                                    decoding="async"
                                   />
                                 </button>
                                 {img.caption && (
@@ -1207,15 +1160,18 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                               >
                                 <button
                                   type="button"
-                                  onClick={() => openExpandedImage(img.url, img.caption, img.caption)}
+                                  onClick={() => openExpandedImage(img.photo, img.caption, img.caption)}
                                   className="w-full bg-stone-100 aspect-[4/3] md:aspect-[3/2] overflow-hidden cursor-default md:cursor-zoom-in"
                                   aria-label={`${img.caption} を拡大表示`}
                                 >
                                   <img
-                                    src={img.url}
+                                    src={workPhotoSrc(img.photo)}
+                                    srcSet={workPhotoSrcSet(img.photo)}
+                                    sizes={GALLERY_SIZES}
                                     alt={img.caption}
                                     className="w-full h-full object-cover transition-transform duration-500 md:hover:scale-[1.02]"
                                     loading="lazy"
+                                    decoding="async"
                                   />
                                 </button>
                                 {img.caption && (
@@ -1245,11 +1201,12 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                   {work.media.youtubeId && (
                     <FadeIn delay={0.1}>
                       <div className="w-full aspect-video bg-stone-100 relative">
-                        {/* 実際の環境では iframe を使用 */}
+                        {/* 近くまでスクロールしてから読む（開いた直後に読むと、プレーヤーの JS が写真と回線を取り合う） */}
                         <iframe
                           width="100%"
                           height="100%"
                           src={`https://www.youtube.com/embed/${work.media.youtubeId}?rel=0`}
+                          loading="lazy"
                           title="YouTube video player"
                           frameBorder="0"
                           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
@@ -1275,10 +1232,14 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
                         <div className="grid grid-cols-1 md:grid-cols-[minmax(0,1.15fr)_minmax(320px,0.85fr)]">
                           <div className="relative aspect-[16/10] overflow-hidden border-b border-stone-300 md:order-2 md:aspect-auto md:min-h-[320px] md:border-b-0 md:border-l">
                             <img
-                              src={work.mainVisual}
+                              src={workPhotoSrc(work.mainPhoto)}
+                              srcSet={workPhotoSrcSet(work.mainPhoto)}
+                              sizes={NOTE_SIZES}
                               alt=""
                               className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                               aria-hidden="true"
+                              loading="lazy"
+                              decoding="async"
                             />
                             <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(28,25,23,0.08),rgba(28,25,23,0.02)_38%,rgba(250,250,249,0.14))]" />
                             <div className="absolute left-4 top-4 inline-flex items-center border border-white/70 bg-white/88 px-3 py-1 font-['Noto_Serif_JP',_serif] text-[10px] md:text-xs text-stone-600 shadow-sm backdrop-blur-sm">
@@ -1496,9 +1457,10 @@ const WorkDetailPage = ({ slug }: { slug: string | undefined }) => {
               aria-label="画像を閉じる"
             >
               <img
-                src={expandedImage.src}
+                src={workPhotoLargest(expandedImage.photo)}
                 alt={expandedImage.alt}
                 className="max-h-[82vh] w-auto max-w-full object-contain"
+                decoding="async"
               />
             </button>
             {expandedImage.caption && (

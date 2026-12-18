@@ -20,7 +20,9 @@
 
 /**
  * @typedef {object} MainImage
- * @property {string} src
+ * @property {string} photo    ページに出す写真の名前。src/assets/web/work/<photo>-<幅>.webp（scripts/make-photos.py）。
+ *                             URL への変換は src/app/workPhotos.js
+ * @property {string} src      元の JPEG。OGP の画像（SNS は WebP を読めないことがある）
  * @property {number} width    px（OGP の og:image:width）
  * @property {number} height   px（OGP の og:image:height）
  */
@@ -35,7 +37,6 @@
  * @property {number} year      完成年
  * @property {string} size      寸法（例 "全長3m"、"1m四方"、"8cm"）
  * @property {number} pieces    ピース数
- * @property {boolean} piecesApprox トップでピース数に「約」を付けるか
  * @property {"large" | "small"} group トップの節（大型作品・小さな作品）
  * @property {string} summary   トップの説明
  * @property {WorkImage} card   トップの写真
@@ -56,13 +57,13 @@ export const works = [
     year: 2019,
     size: "全長3m",
     pieces: 35000,
-    piecesApprox: true,
     group: "large",
     summary:
-      "初めて制作した大型作品。設計・組み立てに1年を費やしました。灘校レゴ同好会時代の作品です。",
+      "初めて制作した大型作品です。設計、組み立てに1年を費やしました。灘校レゴ同好会時代の作品です。",
     card: { photo: "msqe2-card" },
     detail: true,
     main: {
+      photo: "msqe1",
       src: new URL("../assets/optimized/workdetail/msqe1.jpg", import.meta.url).href,
       width: 1800,
       height: 1200,
@@ -80,13 +81,13 @@ export const works = [
     year: 2025,
     size: "1m四方",
     pieces: 50000,
-    piecesApprox: true,
     group: "large",
     summary:
-      "灘レゴOB・現東大レゴ部の4人での合作。街並みの窓・扉だけで100種類を超えるデザインを使っています。東大の駒場祭をはじめ各地で展示しました。",
+      "灘校レゴ同好会OB、現東大レゴ部の4人での合作。360度どこから見ても魅力的な作品を目指して制作しました。",
     card: { photo: "venice1-card" },
     detail: true,
     main: {
+      photo: "venice1",
       src: new URL("../assets/optimized/workdetail/venice1.jpg", import.meta.url).href,
       width: 1800,
       height: 1200,
@@ -106,12 +107,13 @@ export const works = [
     // 幅 233.6 × 奥行 85.1 × 高さ 65.4 cm（1 LDU = 0.4 mm）。全幅は門を正面から見た左右で、両脇の翼廊を含む
     size: "全幅2.3m",
     pieces: 52000, // 本人確認済み（2026-10-03）
-    piecesApprox: false,
     group: "large",
-    summary: "京都・祇園の象徴的な存在とも言える楼門。灘校レゴ同好会時代の作品。",
+    summary:
+      "京都・祇園の象徴的な存在ともいえ、四条通に面するこの楼門は特に目を引きます。灘校レゴ同好会時代の作品です。",
     card: { photo: "yasaka3-card" },
     detail: true,
     main: {
+      photo: "yasaka1",
       src: new URL("../assets/optimized/workdetail/yasaka1.jpg", import.meta.url).href,
       width: 1800,
       height: 1199,
@@ -129,13 +131,13 @@ export const works = [
     year: 2020, // 本人確認済み（2026-10-03）
     size: "直径1m",
     pieces: 10000,
-    piecesApprox: true,
     group: "large",
     summary:
-      "ハワイ諸島の火山を再現した作品。初めてご依頼をいただいて制作した作品であり、電飾が施されています。「『レゴ®ブロック』で作った世界遺産展」に参加しました。",
+      "ハワイ諸島の火山を再現した作品です。初めてご依頼をいただいて制作した作品で、中には電飾を施しました。「『レゴ®ブロック』で作った世界遺産展」に参加しました。",
     card: { photo: "hawaii1-card" },
     detail: true,
     main: {
+      photo: "hawaii2",
       src: new URL("../assets/optimized/workdetail/hawaii2.jpg", import.meta.url).href,
       width: 1800,
       height: 1200,
@@ -151,7 +153,6 @@ export const works = [
     year: 2025,
     size: "8cm",
     pieces: 127,
-    piecesApprox: false,
     group: "small",
     summary:
       "味気ない入院生活もレゴの世界なら楽しくなるかな？と思って作りました。5年ぶりに公開した復帰作です。",
@@ -166,7 +167,6 @@ export const works = [
     year: 2025,
     size: "8cm",
     pieces: 255,
-    piecesApprox: false,
     group: "small",
     summary:
       "どこにでもありそうな何気ない風景です。見る人によって想像する時間帯が変わりそうです。",
@@ -181,7 +181,6 @@ export const works = [
     year: 2021,
     size: "8cm",
     pieces: 202,
-    piecesApprox: false,
     group: "small",
     summary:
       "特にモデルはありませんが、関西人なので姫路城と大阪城を無意識に思い出していたかもしれません。活動休止中の作品なのでこれまで未公開でした。大学4年間で唯一の作品です。",
@@ -196,7 +195,6 @@ export const works = [
     year: 2025,
     size: "40cm",
     pieces: 2300,
-    piecesApprox: false,
     group: "small",
     summary:
       "お花に囲まれたお庭でアフターヌーンティをしたい……　という思いで作りました。",
@@ -234,14 +232,13 @@ export const arWorks = works.filter((work) => Boolean(work.ar));
 /** @param {number} count 例: 35000 → "35,000" */
 export const formatCount = (count) => count.toLocaleString("en-US");
 
-/** @param {Work} work トップの表記。例: "約35,000ピース"、"127ピース" */
-export const formatPieces = (work) =>
-  `${work.piecesApprox ? "約" : ""}${formatCount(work.pieces)}ピース`;
+/** @param {Work} work トップの表記。例: "35,000ピース"、"127ピース"（「約」は付けない。2026-12-18 本人） */
+export const formatPieces = (work) => `${formatCount(work.pieces)}ピース`;
 
 /** @param {Work} work 万を単位にした表記。例: 35000 → "3.5万ピース" */
 export const formatPiecesInMan = (work) => `${work.pieces / 10000}万ピース`;
 
-/** @param {Work} work トップの Scale の欄。例: "全長3m / 約35,000ピース" */
+/** @param {Work} work トップの Scale の欄。例: "全長3m / 35,000ピース" */
 export const formatScale = (work) => `${work.size} / ${formatPieces(work)}`;
 
 /** 小さな作品の寸法の範囲。cm で書いた寸法から求める。例: "8〜40cm" */

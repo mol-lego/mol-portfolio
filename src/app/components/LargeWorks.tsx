@@ -1,9 +1,9 @@
 import React from 'react';
-import { motion } from 'motion/react';
 import { Link } from 'react-router';
 import { formatScale, workPath, worksInGroup } from '../works.js';
 import { photoSrc, photoSrcSet } from '../photos.js';
 import { SectionHeading } from './SectionHeading';
+import { Reveal } from './Reveal';
 
 // 新しい順。展示会で最近の作品を見て来た人に、その作品から順に見せる（同じ年は works.js の並び）
 const LARGE_WORKS = [...worksInGroup('large')].sort((a, b) => b.year - a.year);
@@ -15,13 +15,15 @@ export const LargeWorks = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-16 md:gap-24">
         {LARGE_WORKS.map((work, idx) => (
-          <motion.article 
+          <Reveal
+            as="article"
             key={work.id}
-            initial={{ opacity: 0, y: 40 }}
-            whileInView={{ opacity: 1, y: 0 }}
+            y={40}
+            delay={(idx % 2) * 0.1}
             // 下に 80px 広げて判定する。スマホの冒頭の下に覗く最初の写真も、スクロールの前から出す
-            viewport={{ once: true, margin: "0px 0px 80px 0px" }}
-            transition={{ duration: 0.8, delay: (idx % 2) * 0.1, ease: [0.16, 1, 0.3, 1] }}
+            margin="0px 0px 80px 0px"
+            // 冒頭の写真（クイーンエリザベス号）が出てから登場させる。スマホで、下に覗くこちらが先に出ないように
+            afterPhoto
             className="group cursor-pointer"
           >
             <Link to={workPath(work)} className="block aspect-[4/3] w-full overflow-hidden bg-stone-100 mb-4 relative">
@@ -84,7 +86,7 @@ export const LargeWorks = () => {
                 </Link>
               </div>
             </div>
-          </motion.article>
+          </Reveal>
         ))}
       </div>
     </section>

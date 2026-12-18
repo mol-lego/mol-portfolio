@@ -238,12 +238,63 @@
   opacity: 0;
 }
 
+/*
+ * 登場のアニメーション（components/Reveal.tsx）。値は要素の style の --enter-* で変える。
+ * 不透明度と位置だけを動かすので、JS の処理が重なっても止まらない。終わると要素の元の見た目に戻る。
+ * - .enter：表示と同時に始める（その文字のフォントが届いてから。最長 1 秒待つ）
+ * - .enter-loaded：中の写真を読み終えたら始める（data-loaded）
+ * - .enter-inview：画面に入ったら始める（data-shown）
+ * 始める合図（data-enter-ready・data-loaded・data-shown）は index.html の <script> が出す。
+ */
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--enter-y, 20px)) scale(var(--enter-scale, 1));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.enter,
+.enter-loaded[data-loaded],
+.enter-inview[data-shown] {
+  animation: enter var(--enter-duration, 0.8s) var(--enter-ease, cubic-bezier(0.16, 1, 0.3, 1))
+    var(--enter-delay, 0s) backwards;
+}
+
+.enter-loaded:not([data-loaded]),
+.enter-inview:not([data-shown]) {
+  opacity: 0;
+}
+
+/* .enter は、文字のフォントが届くまで始まりの状態で待つ（index.html の <script> が html に data-enter-ready を付ける） */
+html:not([data-enter-ready]) .enter {
+  animation-play-state: paused;
+}
+
+/* 冒頭の「Scroll」の線（components/Hero.tsx）。線の上から下へ流れ続ける */
+@keyframes scroll-line {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(200%);
+  }
+}
+
+.scroll-line {
+  animation: scroll-line 2.5s linear infinite;
+}
+
 /* 動きを減らす設定では、CSS の遷移とアニメーションも止める（motion の動きは reducedMotion.ts で止める） */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     transition-delay: 0s !important;

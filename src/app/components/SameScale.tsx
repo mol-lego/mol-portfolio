@@ -1,5 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef } from "react";
-import { motion, useInView } from "motion/react";
+import { useInView } from "motion/react";
+import { Reveal } from "./Reveal";
 import {
   BRICK,
   brickOnRender,
@@ -275,16 +276,9 @@ export const SameScale = () => {
               <RowBody work={work} frameRef={frameRef} qeRef={qeRef} brickRef={brickRef} />
             </figure>
           ) : (
-            <motion.figure
-              key={work.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "0px" }}
-              transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="w-full"
-            >
+            <Reveal as="figure" key={work.id} y={30} className="w-full">
               <RowBody work={work} />
-            </motion.figure>
+            </Reveal>
           ),
         )}
       </div>

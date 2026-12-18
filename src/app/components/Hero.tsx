@@ -2,7 +2,7 @@ import React, { useRef } from "react";
 import { motion, useScroll, useTransform } from "motion/react";
 import { photoSrc, photoSrcSet } from "../photos.js";
 import { HERO_ALT, HERO_PHOTO, HERO_SIZES } from "../hero.js";
-import { usePhotoLoaded } from "../usePhotoLoaded";
+import { enterVars } from "./Reveal";
 import { getWorkBySlug } from "../works.js";
 
 // 冒頭の写真の作品
@@ -10,8 +10,9 @@ const HERO_WORK = getWorkBySlug("qe");
 
 export const Hero = () => {
   const containerRef = useRef<HTMLDivElement>(null);
-  // 文字はすぐに描き、写真は読み込みが終わってからフェードインする
-  const { loaded: isPhotoLoaded, photoProps } = usePhotoLoaded();
+  // 文字はすぐに登場させ、写真は読み込みが終わってからフェードインする（className の enter と enter-loaded。
+  // どちらも CSS で動き、JS の起動を待たない。components/Reveal.tsx）。
+  // 写真は読み終えたらすぐに出す。遅らせると、スマホで下に覗く大型作品の写真が先に出る（2026-12-18 本人）
 
   const { scrollYProgress } = useScroll({
     target: containerRef,
@@ -34,11 +35,9 @@ export const Hero = () => {
       {/* --- Mobile Editorial Layout --- */}
       {/* スマホで見る人はせっかちなので、最初の画面の下に次の節（大型作品）が少し覗く高さにする */}
       <div className="md:hidden w-full flex flex-col bg-transparent px-6 pt-16 pb-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="flex flex-col"
+        <div
+          className="enter flex flex-col"
+          style={enterVars({ duration: 1, ease: "ease-out" })}
         >
           <h1 className="font-['Inter',_sans-serif] text-[3.5rem] font-medium leading-none tracking-[0.04em] text-stone-900 ml-[-2px]">
             mol
@@ -46,17 +45,16 @@ export const Hero = () => {
           <p className="font-['Inter',_sans-serif] text-lg mt-3 text-stone-800">
             LEGO<sup>&reg;</sup>作品集
           </p>
-        </motion.div>
+        </div>
 
-        <motion.figure
-          initial={{ opacity: 0 }}
-          animate={{ opacity: isPhotoLoaded ? 1 : 0 }}
-          transition={{ duration: 1.5, delay: 0.4 }}
-          className="w-full flex flex-col pt-10"
+        {/* 出だしの速い緩急（既定）で、読み終えたらすぐに見えるようにする。下にのぞく大型作品の写真は、
+            これが出始めてから 0.4 秒あとに出る（index.html の AFTER_PHOTO） */}
+        <figure
+          className="enter-loaded w-full flex flex-col pt-10"
+          style={enterVars({ y: 0, duration: 1.2 })}
         >
           <div className="w-full flex items-center justify-center overflow-hidden bg-stone-100/50">
               <img
-                {...photoProps}
                 src={photoSrc(HERO_PHOTO)}
                 srcSet={photoSrcSet(HERO_PHOTO)}
                 sizes={HERO_SIZES}
@@ -77,16 +75,14 @@ export const Hero = () => {
               {HERO_WORK.titleEn} — {HERO_WORK.year}
             </span>
           </figcaption>
-        </motion.figure>
+        </figure>
       </div>
 
       {/* --- Desktop Editorial Layout --- */}
       <div className="hidden w-full max-w-[1400px] mx-auto flex-col px-12 pt-16 h-auto min-h-[90vh] pb-16 md:flex">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 1, ease: "easeOut" }}
-          className="flex flex-col shrink-0 mb-16"
+        <div
+          className="enter flex flex-col shrink-0 mb-16"
+          style={enterVars({ duration: 1, ease: "ease-out" })}
         >
           <h1 className="font-['Inter',_sans-serif] text-[7rem] lg:text-[9rem] font-medium leading-none tracking-[0.04em] text-stone-900 -ml-2">
             mol
@@ -94,13 +90,11 @@ export const Hero = () => {
           <p className="font-['Inter',_sans-serif] text-xl lg:text-2xl mt-6 text-stone-800">
             LEGO<sup>&reg;</sup>作品集
           </p>
-        </motion.div>
+        </div>
 
-        <motion.figure
-          initial={{ opacity: 0, y: 40 }}
-          animate={isPhotoLoaded ? { opacity: 1, y: 0 } : { opacity: 0, y: 40 }}
-          transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-          className="w-full flex flex-col"
+        <figure
+          className="enter-loaded w-full flex flex-col"
+          style={enterVars({ y: 40, duration: 1.2 })}
         >
           <div className="w-full aspect-[21/9] lg:aspect-[16/7] overflow-hidden bg-stone-100 relative shadow-sm group">
             <motion.div
@@ -108,7 +102,6 @@ export const Hero = () => {
               className="absolute inset-0 w-full h-[120%] -top-[10%]"
             >
               <img
-                {...photoProps}
                 src={photoSrc(HERO_PHOTO)}
                 srcSet={photoSrcSet(HERO_PHOTO)}
                 sizes={HERO_SIZES}
@@ -133,22 +126,14 @@ export const Hero = () => {
             
             <div className="flex flex-col items-center gap-3 pr-2">
               <div className="w-[1px] h-12 bg-stone-200 overflow-hidden relative">
-                <motion.div
-                  animate={{ y: ["-100%", "200%"] }}
-                  transition={{
-                    duration: 2.5,
-                    repeat: Infinity,
-                    ease: "linear",
-                  }}
-                  className="w-full h-1/2 bg-stone-400 absolute top-0"
-                />
+                <div className="scroll-line w-full h-1/2 bg-stone-400 absolute top-0" />
               </div>
-              <span className="text-stone-500 font-['Noto_Serif_JP',_serif] text-[10px]">
-                スクロール
+              <span className="text-stone-500 font-['Inter',_sans-serif] text-[10px]">
+                Scroll
               </span>
             </div>
           </figcaption>
-        </motion.figure>
+        </figure>
       </div>
     </section>
   );

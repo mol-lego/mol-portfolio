@@ -1,5 +1,5 @@
 import React from 'react';
-import { motion } from 'motion/react';
+import { Reveal } from './Reveal';
 import { Youtube, ExternalLink } from 'lucide-react';
 import { sectionHeadingText } from './SectionHeading';
 
@@ -46,15 +46,14 @@ export const MakingNotes = () => {
 
         <div className="w-full md:w-2/3 flex flex-col gap-3 md:gap-6">
           {NOTES.map((note, idx) => (
-            <motion.a 
+            <Reveal
+              as="a"
               key={idx}
               href={note.href}
               target="_blank"
               rel="noopener noreferrer"
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8, delay: idx * 0.1, ease: "easeOut" }}
+              delay={idx * 0.1}
+              ease="ease-out"
               className="group flex flex-row items-center justify-between gap-4 md:gap-6 p-5 md:p-8 bg-white border border-stone-200 hover:border-stone-400 transition-colors"
             >
               <div className="flex-1 min-w-0 pr-2 md:pr-0">
@@ -75,7 +74,7 @@ export const MakingNotes = () => {
                   {note.desc}
                 </p>
               </div>
-            </motion.a>
+            </Reveal>
           ))}
         </div>
       </div>
